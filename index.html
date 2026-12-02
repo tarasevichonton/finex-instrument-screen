@@ -33,9 +33,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .sb{left:0;top:0;width:var(--W);height:44px;z-index:60;pointer-events:none}
 .bfr{left:0;top:0;width:var(--W);height:var(--H);background:#fff;z-index:58;display:none;overflow:hidden}
 .phone.old .bfr{display:block}
-.bfr .scr{position:absolute;left:0;top:44px;width:100%;aspect-ratio:720/1454}
+.bfr .scr{position:absolute;left:0;top:44px;width:100%;height:calc(100% - 44px)}
+.bfr .sl,.bfr .sh,.bfr .dl{position:absolute;left:0;width:100%;overflow:hidden}
+.bfr .sh{bottom:0;background:#fff;border-radius:26px 26px 0 0}
+.bfr .dl{width:auto;border-radius:28px}
+.bfr .dm{position:absolute;left:0;right:0;top:-44px;bottom:0;cursor:pointer}
+.bfr .kp{position:absolute;height:auto!important}
+.ctrl.isold section:not(:first-of-type),.ctrl.isold .lead{display:none}
 .bfr .scr.in{animation:fade .18s}
-.bfr img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.bfr img{position:absolute;left:0;top:0;width:393px;height:auto;max-width:none;display:block;pointer-events:none;-webkit-user-drag:none}
 .bfr .hs{position:absolute;cursor:pointer;border-radius:6px}
 .bfr.hint .hs{background:rgba(37,129,229,.16);box-shadow:inset 0 0 0 1.5px rgba(37,129,229,.65)}
 .vsw{display:none;left:50%;top:8px;transform:translateX(-50%);height:28px;border-radius:14px;background:var(--bg2);box-shadow:0 0 0 1px var(--div);padding:2px;z-index:72;font-size:12px;line-height:16px;font-weight:600}
@@ -647,7 +653,7 @@ html.app .sb,html.app .island,html.app .homei,html.app .land .lisl,html.app .lan
     <div class="a calp" id="calp"></div>
     <div class="a layer" id="ilayer" style="z-index:50"></div>
     <div class="a bfr" id="bfr"></div>
-    <div class="a vsw" id="vsw"><button data-v="old">Было</button><button data-v="new" class="on">Стало</button></div>
+    <div class="a vsw" id="vsw"><button data-v="old">Прод</button><button data-v="new" class="on">Редизайн</button></div>
     <div class="a sb"><span class="t">9:41</span>
       <svg class="a" style="left:312px;top:17px" width="67" height="12" viewBox="0 0 67 12"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111928"/><rect x="4.7" y="5" width="3" height="6" rx="1" fill="#111928"/><rect x="9.4" y="2.5" width="3" height="8.5" rx="1" fill="#111928"/><rect x="14" y="0" width="3" height="11" rx="1" fill="#111928"/><path d="M29.3 2.4c2.2 0 4.3.9 5.9 2.4l1.2-1.2a10 10 0 00-14.2 0l1.2 1.2a8.3 8.3 0 015.9-2.4zm0 3.8c1.2 0 2.4.5 3.3 1.3l1.2-1.2a6.4 6.4 0 00-9 0l1.2 1.2c.9-.8 2.1-1.3 3.3-1.3zm2.3 2.6l-2.3 2.3-2.3-2.3a3.3 3.3 0 014.6 0z" fill="#111928"/><rect x="42.5" y=".5" width="21" height="10.3" rx="2.7" fill="none" stroke="#111928" opacity=".35"/><rect x="44" y="2" width="18" height="7.3" rx="1.3" fill="#111928"/><path d="M65 4v3.3c.7-.3 1.2-1 1.2-1.7S65.7 4.3 65 4z" fill="#111928" opacity=".4"/></svg>
     </div>
@@ -659,7 +665,7 @@ html.app .sb,html.app .island,html.app .homei,html.app .land .lisl,html.app .lan
   <aside class="ctrl" id="ctrl">
     <h1>Trade panel · прототип</h1>
     <p class="lead">Сценарии и состояния страницы draft 2 (сверено с макетами 2 декабря), Info screen и переключение инструмента из файла Info &amp; Instrument switcher. Всё кликается в телефоне; здесь — состояния, которые сложно вызвать руками.</p>
-    <section><h2>Версия дизайна</h2><div class="bs" id="vers"><button data-v="old">Было · прод</button><button data-v="new" class="on">Стало · редизайн</button></div><p id="vnote" style="display:none;margin-top:8px;font-size:12px;line-height:1.35;color:var(--c2)">«Было» — снимки текущего приложения (Android, 14 октября). Кликаются вкладки New position / Chart / Info, Sell и Buy, отложенный ордер, TP/SL, шторки графика; длинные экраны листаются свайпом или колесом. Тап мимо подсвечивает активные зоны.</p></section>
+    <section><h2>Версия дизайна</h2><div class="bs" id="vers"><button data-v="old">Прод</button><button data-v="new" class="on">Редизайн</button></div></section>
     <section><h2>Позиции на старте</h2><div class="bs" id="presets">
       <button data-p="empty">Пусто</button><button data-p="one">1 позиция</button><button data-p="many">3 позиции + 2 ордера</button><button data-p="group">7 позиций · группы</button><button data-p="groupo">Группа с ордерами</button><button data-p="orders">Только ордера</button>
     </div></section>
@@ -1525,51 +1531,70 @@ addEventListener('resize',onResize);if(APP){document.addEventListener('gesturest
 
 /* ================= Before / after ================= */
 const BF=(()=>{
+ /* hotspots: [x1,y1,x2,y2,target] in a 300-wide grid of the full 720x1600 screenshot */
  const T=[[8,140,97,168,'n1'],[100,140,143,168,'c1'],[146,140,184,168,'i1']];
  const CTA=[12,564,288,612,'p1'];
+ const HDR=[80,184],GAP=[1192,1293];           /* rows cut from the cropped 720x1454 image */
  const D={
-  n1:{tabs:1,hs:[[154,202,210,240,'n2'],[232,428,276,452,'n5'],[232,490,276,514,'n11'],[92,280,112,298,'n4']]},
-  n2:{tabs:1,dn:'n3',hs:[[214,202,272,240,'n1'],[232,428,276,452,'n5'],[232,490,276,514,'n11'],[92,280,112,298,'n4'],CTA]},
-  n3:{tabs:1,up:'n2',hs:[[232,380,276,404,'n5'],[232,441,276,465,'n11'],CTA]},
-  n4:{hs:[[266,394,296,422,'n2'],[0,14,300,385,'n2']]},
-  n5:{tabs:1,dn:'n6',hs:[[232,380,276,404,'n3'],[156,502,222,538,'n9'],[224,502,274,538,'n10']]},
-  n6:{tabs:1,up:'n5',hs:[[232,441,276,465,'n7'],[156,376,222,412,'n9'],[224,376,274,412,'n10']]},
-  n7:{tabs:1,up:'n5',hs:[[232,328,276,352,'n6'],[232,502,276,526,'n8']]},
-  n8:{tabs:1,up:'n7',hs:[[232,433,276,457,'n7'],[232,259,276,283,'n6']]},
-  n9:{hs:[[210,505,292,535,'n5'],[0,14,300,98,'n5'],[0,548,300,630,'n5']]},
-  n10:{hs:[[100,478,166,512,'n5'],[170,478,248,512,'n5']]},
-  n11:{tabs:1,hs:[[232,490,276,514,'n2'],[214,202,272,240,'n1'],CTA]},
-  c1:{tabs:1,hs:[[12,558,80,604,'n2'],[218,558,290,604,'n1'],[14,486,42,516,'c4'],[50,486,80,516,'c5'],[88,486,118,516,'c6'],[126,486,156,516,'c7'],[200,486,232,516,'c8'],[0,366,300,394,'c2']]},
-  c2:{tabs:1,hs:[[162,430,192,458,'s11'],[12,558,80,604,'n2'],[218,558,290,604,'n1'],[0,176,300,425,'c1']]},
-  c4:{hs:[[266,402,296,428,'c1'],[0,14,300,390,'c1']]},
+  n1:{hdr:1,ins:1298,hs:[[154,202,210,240,'n2'],[232,428,276,452,'n5'],[232,490,276,514,'n11'],[92,280,112,298,'n4']]},
+  n2:{hdr:1,ins:1298,dn:'n3',hs:[[214,202,272,240,'n1'],[232,428,276,452,'n5'],[232,490,276,514,'n11'],[92,280,112,298,'n4'],CTA]},
+  n3:{hdr:1,ins:1298,up:'n2',hs:[[232,380,276,404,'n5'],[232,441,276,465,'n11'],CTA]},
+  n4:{ov:'n2',sheet:880,hs:[[266,394,296,422,'n2']]},
+  n5:{hdr:1,ins:1298,dn:'n6',hs:[[232,380,276,404,'n3'],[156,502,222,538,'n9'],[224,502,274,538,'n10']]},
+  n6:{hdr:1,ins:1298,up:'n5',hs:[[232,441,276,465,'n7'],[156,376,222,412,'n9'],[224,376,274,412,'n10']]},
+  n7:{hdr:1,ins:1298,up:'n5',hs:[[232,328,276,352,'n6'],[232,502,276,526,'n8']]},
+  n8:{hdr:1,ins:1298,up:'n7',hs:[[232,433,276,457,'n7'],[232,259,276,283,'n6']]},
+  n9:{ov:'n5',box:[22,195,697,1260],dim:.6,hs:[[210,505,292,535,'n5']]},
+  n10:{ov:'n5',box:[75,226,645,1228],dim:.6,hs:[[100,478,166,512,'n5'],[170,478,248,512,'n5']]},
+  n11:{hdr:1,ins:1298,hs:[[232,490,276,514,'n2'],[214,202,272,240,'n1'],CTA]},
+  c1:{hdr:1,gap:1,ins:1058,hs:[[12,558,80,604,'n2'],[218,558,290,604,'n1'],[14,486,42,516,'c4'],[50,486,80,516,'c5'],[88,486,118,516,'c6'],[126,486,156,516,'c7'],[200,486,232,516,'c8'],[0,366,300,394,'c2']]},
+  c2:{hdr:1,gap:1,ins:1074,hs:[[162,430,192,458,'s11'],[12,558,80,604,'n2'],[218,558,290,604,'n1'],[0,176,300,425,'c1']]},
+  c4:{ov:'c1',sheet:896,hs:[[266,402,296,428,'c1']]},
   c5:{hs:[[270,26,298,52,'c1']]},
-  c6:{hs:[[270,220,298,248,'c1'],[0,14,300,208,'c1']]},
+  c6:{ov:'c1',sheet:461,hs:[[270,220,298,248,'c1']]},
   c7:{hs:[[266,26,294,52,'c1']]},
-  c8:{hs:[[272,360,298,386,'c1'],[0,14,300,348,'c1']]},
-  i1:{tabs:1,dn:'i2',hs:[[20,612,122,632,'i6'],[20,228,282,310,'i4'],[20,514,142,534,'i5']]},
-  i2:{tabs:1,up:'i1',dn:'i3',hs:[[20,178,126,196,'i6']]},
-  i3:{tabs:1,up:'i2',hs:[]},
-  i4:{hs:[[266,280,296,306,'i1'],[0,14,300,268,'i1']]},
+  c8:{ov:'c1',sheet:795,hs:[[272,360,298,386,'c1']]},
+  i1:{hdr:1,dn:'i2',hs:[[20,612,122,632,'i6'],[20,228,282,310,'i4'],[20,514,142,534,'i5']]},
+  i2:{hdr:1,up:'i1',dn:'i3',hs:[[20,178,126,196,'i6']]},
+  i3:{hdr:1,up:'i2',hs:[]},
+  i4:{ov:'i1',sheet:603,hs:[[266,280,296,306,'i1']]},
   i5:{hs:[[270,26,298,52,'i1']]},
-  i6:{hs:[[266,252,294,278,'i1'],[0,14,300,240,'i1']]},
+  i6:{ov:'i1',sheet:536,hs:[[266,252,294,278,'i1']]},
   p1:{hs:[[0,224,300,276,'s10'],[0,572,76,630,'c1']]},
   s10:{hs:[[6,24,36,52,'p1']]},
   s11:{hs:[[264,24,296,54,'c2']]}
  };
- const el=$('#bfr');let cur='c1',loaded=false,hT;
- const box=h=>{const [x1,y1,x2,y2,t]=h;const top=(y1*2.4-50)/1454*100,bot=(y2*2.4-50)/1454*100;return '<div class="hs" data-t="'+t+'" style="left:'+(x1/3)+'%;top:'+top+'%;width:'+((x2-x1)/3)+'%;height:'+(bot-top)+'%"></div>'};
- function draw(){const d=D[cur];const hs=(d.tabs?T.filter(h=>h[4][0]!==cur[0]).concat(d.hs):d.hs).filter(h=>h[4]!==cur);
-  el.innerHTML='<div class="scr in"><img src="before/'+cur+'.jpg" alt="" draggable="false">'+hs.slice().reverse().map(box).join('')+'</div>';el.classList.remove('hint')}
- function go(t){if(!D[t]||t===cur)return;cur=t;draw()}
- function preload(){if(loaded)return;loaded=true;Object.keys(D).forEach(k=>{const i=new Image();i.src='before/'+k+'.jpg'})}
- el.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){go(h.dataset.t);return}el.classList.add('hint');clearTimeout(hT);hT=setTimeout(()=>el.classList.remove('hint'),700)});
+ const el=$('#bfr');let cur='c1',col=false,loaded=false,hT;const K=393/720,IH=1454;
+ const yOf=g=>g*2.4-50,xOf=g=>g*2.4;
+ function plan(id){const d=D[id];const cuts=[];if(d.hdr&&col)cuts.push(HDR);if(d.gap)cuts.push(GAP);const total=cuts.reduce((a,c)=>a+c[1]-c[0],0);const ins=d.ins!=null&&total?d.ins:null;
+  const map=y=>{let r=y;cuts.forEach(c=>{if(y>=c[1])r-=c[1]-c[0];else if(y>c[0])r-=y-c[0]});if(ins!=null&&y>=ins)r+=total;return r};
+  const pts=[0,IH];cuts.forEach(c=>pts.push(c[0],c[1]));if(ins!=null)pts.push(ins);pts.sort((a,b)=>a-b);const segs=[];
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];if(b<=a||cuts.some(c=>a>=c[0]&&b<=c[1]))continue;segs.push([a,b])}
+  return {d,map,segs,total,ins}}
+ const px=v=>(v*K).toFixed(2)+'px';
+ const hsBox=(h,map)=>{const y1=map(yOf(h[1])),y2=map(yOf(h[3]));return '<div class="hs" data-t="'+h[4]+'" style="left:'+px(xOf(h[0]))+';top:'+px(y1)+';width:'+px(xOf(h[2]-h[0]))+';height:'+px(y2-y1)+'"></div>'};
+ function baseHTML(id,withHs){const p=plan(id),d=p.d;let h='';
+  p.segs.forEach(([a,b])=>{h+='<div class="sl" style="top:'+px(p.map(a))+';height:'+px(b-a)+'"><img src="before/'+id+'.jpg" alt="" draggable="false" style="top:'+px(-a)+'"></div>'});
+  if(d.hdr&&col)h+='<img class="kp" src="before/k_'+id+'.png" alt="" draggable="false" style="left:'+px(300)+';top:'+px(10)+';width:'+px(240)+'">';
+  if(withHs){const hs=(d.hdr?T.filter(t=>t[4][0]!==id[0]).concat(d.hs):d.hs).filter(t=>t[4]!==id);h+=hs.slice().reverse().map(t=>hsBox(t,p.map)).join('');if(d.hdr)h+=hsBox([134,24,216,50,'~col'],y=>y)}
+  return h}
+ function draw(){const d=D[cur];let h;
+  if(d.ov){h=baseHTML(d.ov,false)+'<div class="dm" data-t="'+d.ov+'" style="background:rgba(0,0,0,'+(d.dim||.32)+')"></div>';
+   if(d.sheet!=null)h+='<div class="sh" style="top:'+px(d.sheet)+'"><img src="before/'+cur+'.jpg" alt="" draggable="false" style="top:'+px(-d.sheet)+'"></div>';
+   else{const [x1,y1,x2,y2]=d.box;h+='<div class="dl" style="left:'+px(x1)+';top:'+px(y1)+';width:'+px(x2-x1)+';height:'+px(y2-y1)+'"><img src="before/'+cur+'.jpg" alt="" draggable="false" style="left:'+px(-x1)+';top:'+px(-y1)+'"></div>'}
+   h+=d.hs.map(t=>hsBox(t,y=>y)).join('')}
+  else h=baseHTML(cur,true);
+  el.innerHTML='<div class="scr in">'+h+'</div>';el.classList.remove('hint')}
+ function go(t){if(t==='~col'){col=!col;draw();return}if(!D[t]||t===cur)return;cur=t;draw()}
+ function preload(){if(loaded)return;loaded=true;Object.keys(D).forEach(k=>{const i=new Image();i.src='before/'+k+'.jpg';if(D[k].hdr){const j=new Image();j.src='before/k_'+k+'.png'}})}
+ el.addEventListener('click',e=>{const h=e.target.closest('.hs,.dm');if(h){go(h.dataset.t);return}el.classList.add('hint');clearTimeout(hT);hT=setTimeout(()=>el.classList.remove('hint'),700)});
  let wT=0;el.addEventListener('wheel',e=>{e.preventDefault();const n=Date.now();if(n-wT<350||Math.abs(e.deltaY)<8)return;wT=n;const d=D[cur];go(e.deltaY>0?d.dn:d.up)},{passive:false});
  let ty=null;el.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
  el.addEventListener('touchend',e=>{if(ty==null)return;const dy=e.changedTouches[0].clientY-ty;ty=null;if(Math.abs(dy)<40)return;const d=D[cur];go(dy<0?d.dn:d.up)},{passive:true});
  function set(v){const old=v==='old';if(old){if(S.land)setLand(false);if(DEV.se)setDevice(false);cur='c1';preload();draw()}
-  S.ver=v;phone.classList.toggle('old',old);document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#vnote').style.display=old?'block':'none';$('#ctrl').classList.toggle('isold',old)}
+  S.ver=v;phone.classList.toggle('old',old);document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#ctrl').classList.toggle('isold',old)}
  document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
- return {set,go,get cur(){return cur}}})();
+ return {set,go,get cur(){return cur},get col(){return col}}})();
 mk('EURUSD');fit();preset('one');if(APP){const a=Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight);if(a<1.95)setDevice(true);VPL=innerWidth>innerHeight;if(VPL)setLand(true)}setInterval(tick,900);
 })();
 </script>
