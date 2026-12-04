@@ -638,6 +638,37 @@ html.app .sb,html.app .island,html.app .homei,html.app .land .lisl,html.app .lan
 .infld b.ph{color:var(--c3);font-weight:400}
 .vtype.w80{min-width:80px;width:auto;padding:0 10px}
 .cap12 svg,.cap14 svg{flex:none}
+
+/* follow-up 1–4 Dec */
+.costs{max-height:calc(var(--H) - 59px - var(--T))}
+.gotit{height:56px;border-radius:12px;background:var(--primary);color:var(--on-primary);font-size:16px;line-height:24px;font-weight:400;width:100%}
+.calist .it .n,.calist .it b{font-size:14px;line-height:20px;font-weight:400}
+.calist .it.tot .n,.calist .it.tot b,.calist .tt,.calist .tt b,.calist .tt span{font-size:16px;line-height:20px;font-weight:600}
+.drows b{font-weight:400}.drows b.fin{font-weight:600}
+.btn52 button{height:56px;font-weight:400;line-height:24px}
+.fchips button{height:32px;font-size:14px;line-height:20px;font-weight:400;padding:6px 12px}
+.fchips button.on{background:var(--c1);color:#fff}
+.psheet{height:426px;display:flex;flex-direction:column;padding-bottom:34px}
+.psheet.full{height:auto}
+.psheet .gr{touch-action:none;flex:none}
+.psheet .plist{max-height:none;flex:1;min-height:0;overflow-y:auto}
+.ptabs{flex:none}
+.sw-c{gap:8px;padding:10px 0 10px 12px}
+.sw-c .n{width:100px;flex:none}.sw-c .p{width:60px;flex:none}.sw-c .bd{width:64px;flex:none}
+.sw-c .r{flex:1;min-width:0}.sw-c .rx{margin-left:0}
+.rx.off,.ca.off,.ppill .x.off,.lk.off,.rm.off{opacity:.3;cursor:pointer;pointer-events:auto}
+.plq{display:flex;gap:8px;align-items:flex-start;background:var(--bg2);border-radius:8px;padding:10px 12px;margin-bottom:8px;flex:none}
+.plq .ic{width:16px;height:20px;display:grid;place-items:center;flex:none;color:var(--c1)}
+.plq .ic svg{width:16px;height:16px}
+.plq .l1{font-size:14px;line-height:20px;color:var(--c1)}
+.plq .l2{font-size:12px;line-height:16px;color:var(--c2)}
+.plq a{color:var(--links);font-weight:600;cursor:pointer}
+.panel .cap12{min-height:20px}
+.f44.dis{opacity:.6}.lv44.dis{opacity:.4}
+.tfc{height:28px}
+.tvb{left:8px;width:30px;height:30px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px var(--shadow)}
+.leaving2 .sheet.top{transform:translateY(100%)}.leaving2 .scrim.top{opacity:0}
+.toast{white-space:normal;width:max-content;max-width:calc(var(--W) - 32px)}
 </style>
 
 <div class="stage">
@@ -793,7 +824,7 @@ const S={sym:'EURUSD',tf:'1M',mk:{},balance:39430.13,pos:[],ord:[],nid:1,
  sw:null,loadErr:false,land:false,tfx:false,_lm:null,_ls:null,showEntry:true,showLvls:false};
 S.accts=[{type:'Real',id:'12345678'},{type:'Real',id:'87654321',balance:1200,pos:[],ord:[]},{type:'Demo',id:'50112233',balance:10000,pos:[],ord:[]}];S.acct=S.accts[0];
 function switchAcct(i){const cur=S.acct;cur.balance=S.balance;cur.pos=S.pos;cur.ord=S.ord;const n=S.accts[i];S.acct=n;S.balance=n.balance;S.pos=n.pos||[];S.ord=n.ord||[];exitPanel()}
-function closeLayer(after){layer.classList.add('leaving');setTimeout(()=>{layer.classList.remove('leaving');S.sheet=null;S.sd={};S.pop=null;if(after)after();render()},240)}
+function closeLayer(after){if(S.under){const u=S.under;layer.classList.add('leaving2');setTimeout(()=>{layer.classList.remove('leaving2');S.under=null;S.sheet=u.sheet;S.sd=u.sd;S._ls=u.sheet;S.pop=null;if(after)after();render()},240);return}layer.classList.add('leaving');S.under=null;setTimeout(()=>{layer.classList.remove('leaving');S.sheet=null;S.sd={};S.pop=null;if(after)after();render()},240)}
 function animOut(fn){const els=main.querySelectorAll('.panel,.strip,.kbd');if(!els.length){fn();render();return}els.forEach(e=>e.classList.add('leave'));setTimeout(()=>{fn();render()},230)}
 const idleCompact=()=>!S.oneTap&&!statusCap('idleOff');
 const openAt=Date.now()+(14*3600+11*60+54)*1000, closeAt=Date.now()+(45*60+32)*1000, resumeAt=Date.now()+(42*60+10)*1000;
@@ -880,7 +911,7 @@ function geom(){
  if(S.kp)return {hdr:false,leg:false,top:SB,bot:B(493)};
  const BN=S.banner?40:0;
  if(S.mode==='new'){const pend=S.d.entry!=='market';return {hdr:false,leg:false,top:SB+BN,bot:B(pend?593:645)}}
- if(S.mode==='edit'){const multi=items().length>1;const pt=B(S.sel.k==='o'?632:684)-(statusCap('edit')||editErr()?24:0);
+ if(S.mode==='edit'){const multi=items().length>1;const pt=B(S.sel.k==='o'?632:684)-28;
   if(multi)return {hdr:false,leg:false,top:SB+BN,bot:pt-48,strip:pt-48};return {hdr:false,leg:false,top:SB+BN,bot:pt-8}}
  return {hdr:true,leg:true,top:Y(95)+(S.banner?36:0),bot:B(idleCompact()?716:707)}}
 
@@ -949,7 +980,7 @@ function drawOverlay(){
    else{const bad=!pendValid(S.d),col=bad?'#ea3939':'#2581e5';line(c.entry,'1px dashed '+col,fp(c.entry),col);h+='<div class="hit" data-o="drag:price" style="top:'+ey+'px;cursor:ns-resize"></div><div class="tag" data-o="drag:price" style="top:'+ey+'px;box-shadow:inset 0 0 0 1px '+col+'">'+pname(S.d)+' '+fv(c.vol)+' <span style="color:'+col+'">'+(ptype(S.d)==='limit'?'LMT':'STP')+'</span></div><div class="grip" data-o="drag:price" style="top:'+ey+'px;background:#fff;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'"><i></i></div>'}
   } else if(c.kind==='pos'){const p=c.item,v=pl(p);
    h+='<div class="ln" style="top:'+(ey-1)+'px;height:2px;background:#111928"></div><div class="pl" style="top:'+ey+'px;background:#111928">'+fp(p.open)+'</div><div class="dot" style="top:'+ey+'px"></div>';
-   h+='<div class="tag sel" style="top:'+ey+'px">'+sideName(p.side)+' '+fv(p.vol)+' <span class="'+cls(v)+'" data-live="pl:'+p.id+'">'+money(v)+'</span>'+(busy?'<span class="spin s"></span>':lock?'':'<span class="dv"></span><span class="rm" data-o="x:p:'+p.id+'">'+I.x12+'</span>')+'</div>';
+   h+='<div class="tag sel" style="top:'+ey+'px">'+sideName(p.side)+' '+fv(p.vol)+' <span class="'+cls(v)+'" data-live="pl:'+p.id+'">'+money(v)+'</span>'+(busy?'<span class="spin s"></span>':'<span class="dv"'+(lock?' style="opacity:.3"':'')+'></span><span class="rm'+(lock?' off':'')+'" data-o="x:p:'+p.id+'">'+I.x12+'</span>')+'</div>';
   } else {const o=c.item;const bad=!ordValid(o,S.e.price),col=bad?'#ea3939':'#2581e5';
    h+='<div class="ln" style="top:'+(ey-1)+'px;border-top:2px dashed '+col+'"></div><div class="pl" style="top:'+ey+'px;background:'+col+'">'+fp(c.entry)+'</div>';
    h+='<div class="hit" data-o="drag:price" style="top:'+ey+'px;cursor:ns-resize"></div><div class="tag" data-o="drag:price" style="top:'+ey+'px;background:'+col+';color:#fff">'+pname({side:o.side,price:S.e.price})+' '+fv(o.vol)+(lock?'':'<span class="dv"></span><span class="rm" data-o="x:o:'+o.id+'" style="color:#fff">'+I.x12+'</span>')+'</div>'+(lock?'':'<div class="grip" data-o="drag:price" style="top:'+ey+'px;background:'+col+';color:#fff"><i></i></div>');
@@ -966,8 +997,8 @@ function drawOverlay(){
  offL.forEach(x=>(x.top?offT:offB).push(x));
  if(offT.length)h+='<div class="offs" data-o="'+offAttr(offT)+'" style="top:'+(pT-2)+'px">↑ '+offText(offT)+'</div>';
  if(offB.length)h+='<div class="offs" data-o="'+offAttr(offB)+'" style="left:44px;top:'+(bot-54)+'px">↓ '+offText(offB)+'</div>';
- h+='<button class="latest" style="top:'+(bot-54)+'px">↺</button><div class="tvb" style="top:'+(bot-56)+'px">'+I.tv+'</div>';
- if(mode!=='idle'||S.kp){const L=48;h+=S.tfx?'<div class="tfc x" style="left:'+Math.min(L,DEV.w-16-262)+'px;top:'+(bot-59)+'px"><button data-a="tf">'+S.tf+'</button><button data-a="tool:type">'+I.candles+'</button><button data-a="tool:ind">'+I.ind+'</button><button data-a="tool:draw">'+I.draw+'</button><button data-a="tool:ai">'+I.ai+'</button><button data-a="tool:set">'+I.gear+'</button><button data-a="tfx:0" style="color:var(--c2)">'+I.chevL14+'</button></div>':'<button class="tfc" data-a="tfx:1" style="left:'+L+'px;top:'+(bot-59)+'px">'+S.tf+'<span style="color:var(--c2);display:flex">'+I.chevR12+'</span></button>'}
+ h+='<button class="latest" style="top:'+(bot-57)+'px">↺</button><div class="tvb" style="top:'+(bot-60)+'px">'+I.tv+'</div>';
+ if(mode!=='idle'||S.kp){const L=46;h+=S.tfx?'<div class="tfc x" style="left:'+Math.min(L,DEV.w-16-262)+'px;top:'+(bot-59)+'px"><button data-a="tf">'+S.tf+'</button><button data-a="tool:type">'+I.candles+'</button><button data-a="tool:ind">'+I.ind+'</button><button data-a="tool:draw">'+I.draw+'</button><button data-a="tool:ai">'+I.ai+'</button><button data-a="tool:set">'+I.gear+'</button><button data-a="tfx:0" style="color:var(--c2)">'+I.chevL14+'</button></div>':'<button class="tfc" data-a="tfx:1" style="left:'+L+'px;top:'+(bot-59)+'px">'+S.tf+'<span style="color:var(--c2);display:flex">'+I.chevR12+'</span></button>'}
  ov.innerHTML=roundGrips(h)}
 
 
@@ -993,6 +1024,14 @@ function statusCap(where){const st=S.status;
 function capHTML(raw,cl,style){if(!raw)return '';let err=false,act='',wrn=false;if(raw[0]==='!'){err=true;raw=raw.slice(1)}else if(raw[0]==='~'){wrn=true;raw=raw.slice(1)}const m=raw.match(/\|(\w+)$/);if(m){act=m[1];raw=raw.slice(0,-m[0].length)}if(err&&raw.indexOf('<svg')!==0)raw=I.err+' '+raw;
  return '<div class="'+cl+(err?' err':'')+(wrn?' wrn':'')+'" '+(act?'data-a="'+act+'" ':'')+'style="'+(style||'')+(act?';cursor:pointer':'')+'">'+raw+'</div>'}
 
+function plPlaque(){const st=S.status;let ic,l1,l2;
+ if(st==='closedTime'){ic=I.clock;l1='<span data-live="mcopen">Market is closed · opens in '+hms(openAt-Date.now())+'</span>';l2='You can close positions when the market opens. P/L is shown at the last price.'}
+ else if(st==='closedDate'){ic=I.clock;l1='Market is closed · opens on '+openDate;l2='You can close positions when the market opens. P/L is shown at the last price.'}
+ else if(st==='break'){ic=I.clock;l1='<span data-live="brk">Trading break · resumes in '+mmss(resumeAt-Date.now())+'</span>';l2='You can close positions after the break. P/L is shown at the last price.'}
+ else if(st==='disabled'){ic=I.inf;l1='Trading is disabled for this account';l2='Positions can\'t be closed right now. <a data-a="support">Contact support</a>'}
+ else if(['closeOnly','longOnly','shortOnly'].includes(st)){ic=I.inf;l1='Only closing positions is available';l2='New positions can\'t be opened for this instrument.'}
+ else return '';
+ return '<div class="plq"><span class="ic">'+ic+'</span><div><div class="l1">'+l1+'</div><div class="l2">'+l2+'</div></div></div>'}
 /* ================= main UI ================= */
 function levelChip(f,c,dis){const v=c.obj[f];const L=f.toUpperCase();
  if(v==null)return '<button class="lvl'+(dis?' dis':'')+'" data-a="add:'+f+'">+ '+L+'</button>';
@@ -1007,7 +1046,7 @@ function renderMain(){
    if(P.length&&O.length)t='<span>'+P.length+' pos · '+O.length+' order'+(O.length>1?'s':'')+'</span><b class="'+cls(v)+'" data-live="hpl">'+money(v)+'</b>';
    else if(P.length)t='<span>'+P.length+' position'+(P.length>1?'s':'')+'</span><b class="'+cls(v)+'" data-live="hpl">'+money(v)+'</b>';
    else t='<span>'+O.length+' order'+(O.length>1?'s':'')+'</span>';
-   pill='<button class="ppill" data-a="plist"><span class="c">'+t+'</span><span class="dv"></span><span class="x" data-a="closeall">'+I.x16+'</span></button>'}
+   pill='<button class="ppill" data-a="plist"><span class="c">'+t+'</span><span class="dv"></span><span class="x'+(canModify()||!P.length?'':' off')+'" data-a="'+(canModify()||!P.length?'closeall':'cx')+'">'+I.x16+'</span></button>'}
   h+='<div class="a hdr"><div class="l"><button class="real'+(S.acct.type==='Demo'?' demo':'')+'" data-a="acct">'+S.acct.type+I.chevR12+'</button>'+pill+'</div><div class="r"><button class="ib32" data-a="info">'+I.info+'</button><button class="ib32 bg" data-a="exit" aria-label="Minimize">'+I.chevD24+'</button></div></div>'}
  if(S.banner&&!S.kp)h+='<div class="a bnr" style="top:'+(g0.hdr?Y(97):DEV.sb+10)+'px"><b>'+S.banner.t+'</b><a data-a="'+S.banner.a+'">'+S.banner.link+'</a></div>';
  if(S.kp){h+=renderKeypad()}
@@ -1055,13 +1094,13 @@ function renderMain(){
   if(g0.strip!=null){h+='<div class="a strip" style="top:'+g0.strip+'px"><div class="pin"><button class="ls" data-a="plist">'+I.list+'</button></div><div class="sc">'+list.map(({k,it:x})=>{const on=k===S.sel.k&&x.id===it.id;if(k==='p'){const v=pl(x);return '<button class="'+(on?'on':'')+'" data-a="selitem:p:'+x.id+'">'+sideName(x.side)+' '+fv(x.vol)+' <span class="'+cls(v)+'" data-live="pl:'+x.id+'">'+money(v)+'</span></button>'}return '<button class="'+(on?'on':'')+'" data-a="selitem:o:'+x.id+'">'+ordName(x)+' '+fv(x.vol)+'</button>'}).join('')+'</div></div>'}
   if(isP){const closing=S.busy==='close:'+it.id;const v=pl(it);
    h+='<div class="a panel" style="bottom:'+(DEV.se?13:34)+'px;gap:8px">';
-   h+='<div class="ehdr"><span class="t">'+sideName(it.side)+' '+fv(it.vol)+' at '+fp(it.open)+' <span class="'+cls(v)+'" data-live="pl:'+it.id+'">'+money(v)+'</span></span>'+(closing?'<span class="lk" style="color:var(--c2);gap:6px"><span class="spin s"></span>Closing…</span>':'<button class="lk'+(mod?'':' dis')+'" data-a="closepos"><span class="xi">'+I.x12+'</span>Close position</button>')+'</div>';
+   h+='<div class="ehdr"><span class="t">'+sideName(it.side)+' '+fv(it.vol)+' at '+fp(it.open)+' <span class="'+cls(v)+'" data-live="pl:'+it.id+'">'+money(v)+'</span></span>'+(closing?'<span class="lk" style="color:var(--c2);gap:6px"><span class="spin s"></span>Closing…</span>':'<button class="lk'+(mod?'':' off')+'" data-a="'+(mod?'closepos':'cx')+'"><span class="xi">'+I.x12+'</span>Close position</button>')+'</div>';
    const lv=f=>{const val=S.e[f];const dis=!mod||closing;if(val==null)return '<button class="lv44'+(dis?' dis':'')+'" data-a="add:'+f+'">+ '+f.toUpperCase()+'</button>';return '<div class="f44'+(lvlValid(f,val,c)?'':' err')+(dis?' dis':'')+'" data-a="kp:'+f+'" style="cursor:pointer"><span class="tx"><small>'+(f==='tp'?'Take profit':'Stop loss')+'</small><b>'+fp(val)+'</b></span><span class="rm" data-a="rm:'+f+'">'+I.x16+'</span></div>'};
    h+='<div class="row44">'+lv('tp')+lv('sl')+'</div>';
    const ch=changed();const bad=['tp','sl'].some(f=>S.e[f]!=null&&!lvlValid(f,S.e[f],c));
-   const lab=S.busy==='save'?'<span class="spin"></span>':ch&&mod?'<b>Save changes</b><small>'+chgSum()+'</small>':'<b>Save changes</b><small>No changes yet</small>';
+   const lab=S.busy==='save'?'<span class="spin"></span>':!mod?'<b>Save changes</b><small>'+(ch?chgSum()+' · not saved':offReason())+'</small>':ch?'<b>Save changes</b><small>'+chgSum()+'</small>':'<b>Save changes</b><small>No changes yet</small>';
    const sc=statusCap('edit');const bf=['tp','sl'].find(f=>S.e[f]!=null&&!lvlValid(f,S.e[f],c));const errc=bf?'!'+lvlErr(bf,c):null;
-   h+='<div class="acts"><button class="chev56" data-a="collapse">'+I.chevD24+'</button><button class="cta blue'+(!ch||bad||!mod||closing?' dis':'')+(S.busy==='save'?' load':'')+'" data-a="save">'+lab+'</button></div>'+((errc||sc)?capHTML(errc||sc,'cap12'):'')+'</div>';
+   h+='<div class="acts"><button class="chev56" data-a="collapse">'+I.chevD24+'</button><button class="cta blue'+(!ch||bad||!mod||closing?' dis':'')+(S.busy==='save'?' load':'')+'" data-a="save">'+lab+'</button></div>'+((errc||sc)?capHTML(errc||sc,'cap12'):'<div class="cap12"></div>')+'</div>';
   } else {const closing=S.busy==='close:o'+it.id;const bad=!ordValid(it,S.e.price);const away=Math.abs((it.side==='buy'?ask():bid())-S.e.price)/pipOf();const dis=!mod||closing;
    h+='<div class="a panel" style="bottom:'+(DEV.se?13:34)+'px;gap:8px">';
    h+='<div class="ehdr"><span class="t" style="font-weight:400">'+fv(it.vol)+' lots · <span data-live="away">'+away.toFixed(1)+' pips away</span></span>'+(closing?'<span class="lk" style="color:var(--c2);gap:6px"><span class="spin s"></span>Cancelling…</span>':'<button class="lk'+(mod?'':' dis')+'" data-a="cancelord"><span class="xi">'+I.x12+'</span>Cancel order</button>')+'</div>';
@@ -1069,9 +1108,9 @@ function renderMain(){
    const lv=f=>{const val=S.e[f];if(val==null)return '<button class="lv44'+(dis?' dis':'')+'" data-a="add:'+f+'">+ '+f.toUpperCase()+'</button>';return '<div class="f44'+(lvlValid(f,val,c)?'':' err')+(dis?' dis':'')+'" data-a="kp:'+f+'" style="cursor:pointer"><span class="tx"><small>'+(f==='tp'?'Take profit':'Stop loss')+'</small><b>'+fp(val)+'</b></span><span class="rm" data-a="rm:'+f+'">'+I.x16+'</span></div>'};
    h+='<div class="row44">'+lv('tp')+lv('sl')+'</div>';
    const ch=changed();const lb=['tp','sl'].some(f=>S.e[f]!=null&&!lvlValid(f,S.e[f],c))||bad;
-   const lab=S.busy==='save'?'<span class="spin"></span>':ch&&mod?'<b>Save changes</b><small>'+chgSum()+'</small>':'<b>Save changes</b><small>No changes yet</small>';
+   const lab=S.busy==='save'?'<span class="spin"></span>':!mod?'<b>Save changes</b><small>'+(ch?chgSum()+' · not saved':offReason())+'</small>':ch?'<b>Save changes</b><small>'+chgSum()+'</small>':'<b>Save changes</b><small>No changes yet</small>';
    const sc=statusCap('edit');const bf=['tp','sl'].find(f=>S.e[f]!=null&&!lvlValid(f,S.e[f],c));const errc=bad?'!'+pxErr(it.side,S.e.price):bf?'!'+lvlErr(bf,c):null;
-   h+='<div class="acts"><button class="chev56" data-a="collapse">'+I.chevD24+'</button><button class="cta blue'+(!ch||lb||!mod||closing?' dis':'')+(S.busy==='save'?' load':'')+'" data-a="save">'+lab+'</button></div>'+((errc||sc)?capHTML(errc||sc,'cap12'):'')+'</div>';
+   h+='<div class="acts"><button class="chev56" data-a="collapse">'+I.chevD24+'</button><button class="cta blue'+(!ch||lb||!mod||closing?' dis':'')+(S.busy==='save'?' load':'')+'" data-a="save">'+lab+'</button></div>'+((errc||sc)?capHTML(errc||sc,'cap12'):'<div class="cap12"></div>')+'</div>';
   }
  }
  const sc0=main.querySelector('.strip .sc'),sx=sc0?sc0.scrollLeft:0;main.innerHTML=sideLock(h);setTimeout(errWatch,0);{const sc1=main.querySelector('.strip .sc');if(sc1){const key=S.sel?S.sel.k+S.sel.id:'';if(S._stripKey!==key){S._stripKey=key;const on=sc1.querySelector('button.on');sc1.scrollLeft=on?Math.max(0,on.offsetLeft-60):0}else sc1.scrollLeft=sx;const st=sc1.parentNode;const upd=()=>st.classList.toggle('scrolled',sc1.scrollLeft>2);upd();sc1.addEventListener('scroll',upd,{passive:true})}}
@@ -1109,15 +1148,15 @@ function kpDone(){const k=S.kp,c=ctx();const r=kpCheck();if(r.v==null){S.kp=null
 const fl={all:()=>true,profit:p=>pl(p)>=0,loss:p=>pl(p)<0,buy:p=>p.side==='buy',sell:p=>p.side==='sell'};
 const PLSK=[62,48,56].map(w=>'<div class="sk" style="height:40px"><i style="width:'+w+'%;height:14px"></i></div>').join('');
 function plLoad(err){S.sd.load=true;S.sd.err=false;setTimeout(()=>{if(S.sheet==='plist'){S.sd.load=false;S.sd.err=!!err;render()}},700)}
-function renderLayer(){let h='';const P=myPos(),O=myOrd();
+function sheetHTML(P,O){let h='';
  switch(S.sheet){
  case 'plist':{const tab=S.sd.tab||(P.length?'p':'o');const v=totalPL(P);
-  h='<div class="scrim clear" data-a="scrim"></div><div class="psheet'+(S.sd.full?' full':'')+'"><div class="gr" data-a="pfull"><i></i></div><div class="ptabs"><button class="t'+(tab==='p'?' on':'')+'" data-a="tab:p">Positions · '+P.length+'</button><button class="t'+(tab==='o'?' on':'')+'" data-a="tab:o">Orders · '+O.length+'</button><span class="sp"></span>'+(S.sd.load||S.sd.err?'':tab==='p'&&P.length?'<span class="tot '+cls(v)+'" data-live="hpl">'+money(v)+'</span><button class="ca red" data-a="closeall">Close all</button>':tab==='o'&&O.length?'<button class="ca" data-a="closeall">Cancel all</button>':'')+'</div><div class="plist">'+
-  (S.sd.load?PLSK:S.sd.err?'<div class="iempty" style="padding:8px 24px 20px"><h4>Couldn’t load '+(tab==='p'?'positions':'orders')+'</h4>Check your connection<br><button class="tryb" data-a="plretry">Try again</button></div>':tab==='p'?(P.length?P.map(p=>'<div class="sw"><div class="sw-acts"><button class="m" data-a="sw:mod:'+p.id+'">Modify</button><button class="c" data-a="sw:close:'+p.id+'">Close</button></div><div class="sw-c" data-sw="'+p.id+'" data-a="row:p:'+p.id+'"><span class="n">'+sideName(p.side)+' '+fv(p.vol)+'</span><span class="p">'+fp(p.open)+'</span><span class="bd">'+(p.tp!=null?'<span>TP</span>':'')+(p.sl!=null?'<span>SL</span>':'')+'</span><span class="r '+cls(pl(p))+'" data-live="pl:'+p.id+'">'+(S.busy==='close:'+p.id?'<span class="spin s"></span>':money(pl(p)))+'</span><button class="rx" data-a="px:'+p.id+'">'+I.x16+'</button></div></div>').join(''):'<div class="iempty" style="padding:20px">No open positions on '+S.sym+'</div>')
+  const cc=canModify();h='<div class="scrim" data-a="scrim"></div><div class="psheet'+(S.sd.full?' full':'')+'"><div class="gr" data-gr="1"><i></i></div><div class="ptabs"><button class="t'+(tab==='p'?' on':'')+'" data-a="tab:p">Positions · '+P.length+'</button><button class="t'+(tab==='o'?' on':'')+'" data-a="tab:o">Orders · '+O.length+'</button><span class="sp"></span>'+(S.sd.load||S.sd.err?'':tab==='p'&&P.length?'<span class="tot '+cls(v)+'" data-live="hpl">'+money(v)+'</span><button class="ca red'+(cc?'':' off')+'" data-a="'+(cc?'closeall':'cx')+'">Close all</button>':tab==='o'&&O.length?'<button class="ca" data-a="closeall">Cancel all</button>':'')+'</div>'+plPlaque()+'<div class="plist">'+
+  (S.sd.load?PLSK:S.sd.err?'<div class="iempty" style="padding:8px 24px 20px"><h4>Couldn’t load '+(tab==='p'?'positions':'orders')+'</h4>Check your connection<br><button class="tryb" data-a="plretry">Try again</button></div>':tab==='p'?(P.length?P.map(p=>'<div class="sw">'+(cc?'<div class="sw-acts"><button class="m" data-a="sw:mod:'+p.id+'">Modify</button><button class="c" data-a="sw:close:'+p.id+'">Close</button></div>':'')+'<div class="sw-c"'+(cc?' data-sw="'+p.id+'"':'')+' data-a="row:p:'+p.id+'"><span class="n">'+sideName(p.side)+' '+fv(p.vol)+'</span><span class="p">'+fp(p.open)+'</span><span class="bd">'+(p.tp!=null?'<span>TP</span>':'')+(p.sl!=null?'<span>SL</span>':'')+'</span><span class="r '+cls(pl(p))+'" data-live="pl:'+p.id+'">'+(S.busy==='close:'+p.id?'<span class="spin s"></span>':money(pl(p)))+'</span><button class="rx'+(cc?'':' off')+'" data-a="'+(cc?'px:'+p.id:'cx')+'">'+I.x16+'</button></div></div>').join(''):'<div class="iempty" style="padding:20px">No open positions on '+S.sym+'</div>')
   :(O.length?O.map(o=>'<div class="sw"><div class="sw-c" data-a="row:o:'+o.id+'"><span class="n">'+ordName(o)+' '+fv(o.vol)+'</span><span class="p">'+fp(o.price)+'</span><span class="bd"></span><span class="r mut">'+(S.busy==='close:o'+o.id?'<span class="spin s"></span>':(Math.abs(o.price-(o.side==='buy'?ask():bid()))/pipOf()).toFixed(1)+' pips')+'</span><button class="rx" data-a="cancel:o:'+o.id+'">'+I.x16+'</button></div></div>').join(''):'<div class="iempty" style="padding:20px">No pending orders on '+S.sym+'</div>'))+'</div></div>';break}
 
  case 'cpos':{const p=S.pos.find(x=>x.id===S.sd.id);if(!p){S.sheet=null;break}const v=pl(p),buy=p.side==='buy',cpx=buy?bid():ask(),pips=(cpx-p.open)*(buy?1:-1)/pipOf();
-  h='<div class="scrim" data-a="scrim"></div><div class="sheet casheet"><div class="grab5"></div><div><h3>Close position</h3><div class="meta"><span class="dir '+p.side+'">'+sideName(p.side)+'</span><span>'+fv(p.vol)+' lots · '+S.sym+'</span></div></div><div class="pbox"><small>Estimated P/L</small><b class="'+cls(v)+'" data-live="pl:'+p.id+'">'+money(v)+'</b><small>'+(pips>=0?'+':'−')+Math.abs(pips).toFixed(1)+' pips · closes at '+fp(cpx)+'</small></div><div class="drows"><div><span>Open price</span><b>'+fp(p.open)+'</b></div><div><span>Close price ('+(buy?'Bid':'Ask')+')</span><b>'+fp(cpx)+'</b></div><div><span>'+(v>=0?'Profit':'Loss')+'</span><b class="'+cls(v)+'">'+money(v)+'</b></div></div><div class="note">Closes at the market price. Swap and commission are not included; the final result may differ slightly.</div><div class="btn52"><button data-a="scrim">Keep open</button><button class="red" data-a="cp:go">Close position</button></div></div>';break}
+  h='<div class="scrim" data-a="scrim"></div><div class="sheet casheet"><div class="grab5"></div><div><h3>Close position</h3><div class="meta"><span class="dir '+p.side+'">'+sideName(p.side)+'</span><span>'+fv(p.vol)+' lots · '+S.sym+'</span></div></div><div class="pbox"><small>Estimated P/L</small><b class="'+cls(v)+'" data-live="pl:'+p.id+'">'+money(v)+'</b><small>'+(pips>=0?'+':'−')+Math.abs(pips).toFixed(1)+' pips · closes at '+fp(cpx)+'</small></div><div class="drows"><div><span>Open price</span><b>'+fp(p.open)+'</b></div><div><span>Close price ('+(buy?'Bid':'Ask')+')</span><b>'+fp(cpx)+'</b></div><div><span>'+(v>=0?'Profit':'Loss')+'</span><b class="fin '+cls(v)+'">'+money(v)+'</b></div></div><div class="note">Closes at the market price. Swap and commission are not included; the final result may differ slightly.</div><div class="btn52"><button data-a="scrim">Keep open</button><button class="red" data-a="cp:go">Close position</button></div></div>';break}
  case 'cord':{const o=S.ord.find(x=>x.id===S.sd.id);if(!o){S.sheet=null;break}const buy=o.side==='buy',m=buy?ask():bid(),pips=Math.abs(o.price-m)/pipOf();
   h='<div class="scrim" data-a="scrim"></div><div class="sheet casheet"><div class="grab5"></div><div><h3>Cancel order</h3><div class="meta"><span class="dir '+o.side+'">'+ordName(o)+'</span><span>'+fv(o.vol)+' lots · '+S.sym+'</span></div></div><div class="pbox"><small>Order price</small><b>'+fp(o.price)+'</b><small>'+pips.toFixed(1)+' pips from current price ('+(buy?'Ask ':'Bid ')+fp(m)+')</small></div><div class="drows"><div><span>Type</span><b>'+ordName(o)+'</b></div><div><span>Volume</span><b>'+fv(o.vol)+' lots</b></div><div><span>Expires</span><b>'+(o.exp?fmtDate(o.exp.d)+', '+o.exp.t:'GTC')+'</b></div></div><div class="note">The order is removed. No position is opened.</div><div class="btn52"><button data-a="scrim">Keep</button><button class="red" data-a="co:go">Cancel order</button></div></div>';break}
  case 'gclose':{const ids=S.sd.ids||[];const ps=S.pos.filter(p=>ids.includes(p.id)),os=S.ord.filter(o=>ids.includes(o.id));if(!ps.length&&!os.length){S.sheet=null;break}const v=totalPL(ps),n=ps.length+os.length;
@@ -1127,7 +1166,7 @@ function renderLayer(){let h='';const P=myPos(),O=myOrd();
  case 'closeall':{
   if((!P.length||S.sd.orders)&&O.length){h='<div class="scrim" data-a="scrim"></div><div class="sheet casheet"><div class="grab5"></div><div><h3>Cancel all orders</h3><div class="sub">'+S.sym+' · '+O.length+' pending order'+(O.length>1?'s':'')+'</div></div><div class="calist">'+O.map(o=>'<div class="it"><span class="n">'+ordName(o)+' '+fv(o.vol)+'</span><span class="p">'+fp(o.price)+'</span><b class="mut">'+(o.exp?fmtDate(o.exp.d):'GTC')+'</b></div>').join('')+'</div><div class="note13">The orders are removed. No positions are opened and no P/L is realised.</div><div class="btn52"><button data-a="scrim">Keep</button><button class="red" data-a="ca:go">'+(S.busy==='ca'?'<span class="spin"></span>':'Cancel '+O.length+' order'+(O.length>1?'s':''))+'</button></div></div>';break}
   const f=S.sd.filter||'all';const sel=P.filter(fl[f]);const v=totalPL(sel);
-  h='<div class="scrim" data-a="scrim"></div><div class="sheet casheet"><div class="grab5"></div><div><h3>Close positions</h3><div class="sub">'+S.sym+' · '+P.length+' open position'+(P.length>1?'s':'')+'</div></div><div class="fchips">'+[['all','All'],['profit','Profit'],['loss','Loss'],['buy','Buy'],['sell','Sell']].filter(([k])=>P.filter(fl[k]).length>0).map(([k,t])=>'<button class="'+(f===k?'on':'')+'" data-a="ca:f:'+k+'">'+t+'<span>'+P.filter(fl[k]).length+'</span></button>').join('')+'</div><div class="calist">'+(sel.length?sel.map(p=>'<div class="it"><span class="n">'+sideName(p.side)+' '+fv(p.vol)+'</span><span class="p">'+fp(p.open)+'</span><b class="'+cls(pl(p))+'" data-live="pl:'+p.id+'">'+money(pl(p))+'</b></div>').join('')+'<div class="hr"></div><div class="tt"><span>Total P/L</span><b class="'+cls(v)+'" data-live="cat">'+money(v)+'</b></div>':'<div class="it mut">Nothing matches this filter</div>')+'</div><div class="note13">'+(O.length?'Pending orders stay active. ':'')+'Swap and commission are not included.</div><div class="btn52"><button data-a="scrim">Cancel</button><button class="red" data-a="ca:go"'+(sel.length?'':' style="opacity:.4;pointer-events:none"')+'>'+(S.busy==='ca'?'<span class="spin"></span>':'Close '+sel.length+' position'+(sel.length===1?'':'s'))+'</button></div></div>';break}
+  h='<div class="scrim" data-a="scrim"></div><div class="sheet casheet"><div class="grab5"></div><div><h3>Close positions</h3><div class="sub">'+S.sym+' · '+P.length+' open position'+(P.length>1?'s':'')+'</div></div><div class="fchips">'+[['all','All'],['profit','Profit'],['loss','Loss'],['buy','Buy'],['sell','Sell']].filter(([k])=>P.filter(fl[k]).length>0).map(([k,t])=>'<button class="'+(f===k?'on':'')+'" data-a="ca:f:'+k+'">'+t+' · '+P.filter(fl[k]).length+'</button>').join('')+'</div><div class="calist">'+(sel.length?sel.map(p=>'<div class="it"><span class="n">'+sideName(p.side)+' '+fv(p.vol)+'</span><span class="p">'+fp(p.open)+'</span><b class="'+cls(pl(p))+'" data-live="pl:'+p.id+'">'+money(pl(p))+'</b></div>').join('')+'<div class="hr"></div><div class="tt"><span>Total P/L</span><b class="'+cls(v)+'" data-live="cat">'+money(v)+'</b></div>':'<div class="it mut">Nothing matches this filter</div>')+'</div><div class="note13">'+(O.length?'Pending orders stay active. ':'')+'Swap and commission are not included.</div><div class="btn52"><button data-a="scrim">Cancel</button><button class="red" data-a="ca:go"'+(sel.length?'':' style="opacity:.4;pointer-events:none"')+'>'+(S.busy==='ca'?'<span class="spin"></span>':'Close '+sel.length+' position'+(sel.length===1?'':'s'))+'</button></div></div>';break}
  case 'more':h='<div class="scrim" data-a="scrim"></div><div class="sheet" style="padding:32px 16px 42px;display:flex;flex-direction:column;gap:24px"><button class="x32" data-a="scrim" style="position:absolute;right:12px;top:12px;width:32px;height:32px;display:grid;place-items:center">'+I.x20+'</button><div class="sh-t">Chart settings</div><div class="setcard">'+[['ot:toggle','One-tap trading','Open and close positions with one tap, without confirmation.',S.oneTap],['set:entry','Entry points','Show or hide entry points and price levels for open positions and orders.',S.showEntry],['set:lvls','SL &amp; TP levels','If enabled, the Stop Loss (SL) and Take Profit (TP) levels will be shown on charts.',S.showLvls]].map(([a,t,d,on])=>'<div class="setrow"><div class="t"><b>'+t+'</b><small>'+d+'</small></div><button class="tgl'+(on?' on':'')+'" data-a="'+a+'"></button></div>').join('')+'</div></div>';break;
  case 'costs':{const c=S.cc||{vol:S.otVol},sym=S.sym,x=X(sym),side=c.side;const sp=sprOf(sym),pips=sp/pipOf(sym),usd=sp*c.vol*contract(sym)*usdF(sym);const pr=side==='sell'?bid():ask();
   const row=(t,sub,v)=>'<div class="row"><div class="l">'+t+(sub?'<small>'+sub+'</small>':'')+'</div><b>'+v+'</b></div>';
@@ -1157,6 +1196,10 @@ function renderLayer(){let h='';const P=myPos(),O=myOrd();
  case 'topup':h='<div class="scrim" data-a="scrim"></div><div class="sheet acsh" style="gap:16px"><div class="grab5"></div><div><div class="sh-t">Add funds</div><div class="mut" style="margin-top:4px">Funds will be added to your demo account instantly.</div></div><div><label class="tufld" id="tufld"><small>Amount, USD</small><input id="tuin" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount"></label><div class="tuerr" id="tuerr"></div></div><button class="ybtn" id="tugo" data-a="topup:go" disabled>Top up</button></div>';break;
  case 'acctlist':h='<div class="scrim" data-a="scrim"></div><div class="sheet" style="padding:10px 16px 36px;display:flex;flex-direction:column;gap:12px"><div class="grab5"></div><div class="sh-t" style="margin-top:6px">Switch account</div><div>'+S.accts.map((a,i)=>{const on=a===S.acct;const bal=on?equity():(a.balance+(a.pos||[]).reduce((x,p)=>x+pl(p),0));return '<button class="arow" data-a="acctpick:'+i+'"><span class="rad'+(on?' on':'')+'"></span><span class="bdg'+(a.type==='Demo'?' demo':'')+'">'+a.type+'</span><b>MT5 · '+a.id+'</b><span class="sp"></span><b>'+money(bal,false)+'</b></button>'}).join('')+'</div></div>';break;
  }
+ return h}
+function renderLayer(){const P=myPos(),O=myOrd();let hu='';
+ if(S.under){const cur=[S.sheet,S.sd];S.sheet=S.under.sheet;S.sd=S.under.sd;hu=sheetHTML(P,O).replace(/ enter/g,'');S.under.sd=S.sd;S.sheet=cur[0];S.sd=cur[1]}
+ let h=sheetHTML(P,O);if(S.under)h=h.replace('class="scrim','class="scrim top').replace(/class="(sheet|psheet)/,'class="$1 top');
  if(S.pop){const p=S.pop;h+='<div class="scrim clear" data-a="popx"></div>';
   if(p.t==='entry'){const r=rel($('#entbtn'));const d=S.d;h+='<div class="pop" style="left:16px;top:'+(r.top-6-176)+'px;width:240px">'+[['market','Market','At the current price'],['limit','Limit',d.side==='buy'?'Buy below the current price':'Sell above the current price'],['stop','Stop',d.side==='buy'?'Buy above the current price':'Sell below the current price']].map(([k,t,s])=>'<button class="o two'+(d.entry===k?' on':'')+'" data-a="entry:'+k+'"><span>'+t+'</span><small>'+s+'</small></button>').join('')+'</div>'}
   if(p.t==='cal'&&$('#expf')){const ex=(S.mode==='new'?S.d:S.e).exp;const r=rel($('#expf'));const [cy,cm]=(p.m||ex.d.slice(0,7)).split('-').map(Number);const first=new Date(cy,cm-1,1),dim=new Date(cy,cm,0).getDate(),lead=first.getDay(),today=isoDate(new Date());
@@ -1171,7 +1214,7 @@ function renderLayer(){let h='';const P=myPos(),O=myOrd();
  }
  /* entry tip removed: Market|Pending is a visible switch now */
  const fresh=S.sheet!==S._ls;S._ls=S.sheet;if(fresh&&S.sheet)h=h.replace('class="scrim"','class="scrim enter"').replace(/class="(sheet|psheet|isheet)/,'class="$1 enter');
- layer.innerHTML=h;
+ layer.innerHTML=hu+h;
  if(S.pop&&S.pop.t==='vol'){const dr=$('#drum');const v=S.mode==='new'?S.d.vol:S.otVol;dr.scrollTop=(Math.round(v*100)-1)*34;styleDrum(dr);dr.addEventListener('scroll',onDrum)}}
 layer.addEventListener('input',e=>{if(e.target.id!=='tuin')return;const el=e.target;let raw=el.value.replace(/[^0-9.]/g,'');const i=raw.indexOf('.');if(i>=0)raw=raw.slice(0,i+1)+raw.slice(i+1).replace(/\./g,'').slice(0,2);const [a,b]=raw.split('.');el.value=(a?Number(a).toLocaleString('en-US'):'')+(b!=null?'.'+b:'');const v=parseFloat(raw);const room=Math.max(0,Math.floor(100000-S.balance));const bad=v>0&&S.balance+v>100000;$('#tufld').classList.toggle('err',bad);$('#tuerr').textContent=bad?'Demo balance can’t exceed $100,000. Enter up to $'+room.toLocaleString('en-US')+'.':'';$('#tugo').disabled=!(v>0)||bad});
 function rel(el){const r=el.getBoundingClientRect(),p=phone.getBoundingClientRect();return {top:(r.top-p.top)/SC,bottom:(r.bottom-p.top)/SC,left:(r.left-p.left)/SC}}
@@ -1256,15 +1299,15 @@ function live(){document.querySelectorAll('[data-live]').forEach(el=>{const k=el
  else if(k==='bid')t=fp(bid());else if(k==='ask')t=fp(ask());
  else if(k==='eq')t=money(equity(),false);else if(k==='fpl'){const v=totalPL(S.pos);t=money(v);c=cls(v)}else if(k==='otm'){const m=money(margin(S.otVol,ask()),false);t=m+' / '+m}
  else if(k==='dm'&&S.d)t=money(margin(S.d.vol,S.d.entry==='market'?ask():S.d.price),false);
- else if(k==='opens')t='Market opens in '+hms(openAt-Date.now());else if(k==='closes')t='Market closes in '+hms(closeAt-Date.now());else if(k==='brk')t='Trading break · resumes in '+mmss(resumeAt-Date.now());
+ else if(k==='opens')t='Market opens in '+hms(openAt-Date.now());else if(k==='mcopen')t='Market is closed · opens in '+hms(openAt-Date.now());else if(k==='closes')t='Market closes in '+hms(closeAt-Date.now());else if(k==='brk')t='Trading break · resumes in '+mmss(resumeAt-Date.now());
  else if(k==='away'){const it=selItem();if(it&&S.e)t=(Math.abs((it.side==='buy'?ask():bid())-S.e.price)/pipOf()).toFixed(1)+' pips away'}
  else if(k==='cat'){const v=totalPL(myPos().filter(fl[S.sd.filter||'all']));t=money(v);c=cls(v)}
  if(t!=null&&!el.querySelector('.spin')){el.textContent=t;if(c){el.classList.remove('up','dn');el.classList.add(c)}}})}
 
 /* ================= market tick ================= */
-function tick(){const m=mk(S.sym);const k=m.c[m.c.length-1];k.c=rr(k.c+gauss()*X().p*0.000032);k.h=Math.max(k.h,k.c);k.l=Math.min(k.l,k.c);
+function tick(){const m=mk(S.sym);const k=m.c[m.c.length-1];if(!['closedTime','closedDate','suspended','break'].includes(S.status))k.c=rr(k.c+gauss()*X().p*0.000032);k.h=Math.max(k.h,k.c);k.l=Math.min(k.l,k.c);
  S.tick++;if(S.tick%24===0){m.c.push({o:k.c,c:k.c,h:k.c,l:k.c,t:k.t+TFS[S.tf]*60000});m.c.shift()}
- if(!['noConn','closedTime','closedDate','suspended'].includes(S.status))triggers();
+ if(!['noConn','closedTime','closedDate','suspended','break'].includes(S.status))triggers();
  if(S.land)drawLand();else if(!S.frz)drawChart();live()}
 function triggers(){const b=bid(),a=ask();let ch=false;
  myPos().forEach(p=>{const px=p.side==='buy'?b:a;const hTP=p.tp!=null&&(p.side==='buy'?px>=p.tp:px<=p.tp),hSL=p.sl!=null&&(p.side==='buy'?px<=p.sl:px>=p.sl);
@@ -1281,9 +1324,13 @@ function startEdit(k,id){const it=k==='p'?S.pos.find(p=>p.id===id):S.ord.find(o=
 function saveMsg(it,e){if(S.sel.k==='o')return 'Order updated: '+S.sym+' '+ordName(it)+' '+fv(it.vol);const ch=[];
  [['tp','Take profit'],['sl','Stop loss']].forEach(([f,n])=>{if(it[f]!==e[f])ch.push(e[f]==null?n+' removed':n+' updated')});
  return ch.length===1?ch[0]:'Position updated: '+S.sym+' '+sideName(it.side)+' '+fv(it.vol)}
-function closePos(id,instant){const p=S.pos.find(x=>x.id===id);if(!p)return;if(!instant){S.sheet='cpos';S.sd={id};S.pop=null;render();return}if(!canModify()){toast('Closing isn\'t available right now',true);return}
+function closedMsg(){const st=S.status;if(st==='closedTime')return 'Market is closed. Try again when it opens in '+hms(openAt-Date.now());if(st==='closedDate')return 'Market is closed. Try again when it opens on '+openDate;if(st==='break')return 'Trading break. Try again when it resumes in '+mmss(resumeAt-Date.now());if(st==='disabled')return 'Trading is disabled for this account';return 'Closing isn\'t available right now'}
+function openOver(sh,sd){S.under=(S.sheet==='plist')?{sheet:S.sheet,sd:S.sd}:null;S.sheet=sh;S.sd=sd;S.pop=null}
+function backOrClose(){if(S.under){S.sheet=S.under.sheet;S.sd=S.under.sd;S._ls=S.sheet;S.under=null}else{S.sheet=null;S.sd={}}}
+function offReason(){return {closedTime:'Market is closed',closedDate:'Market is closed',break:'Trading break',disabled:'Trading is disabled',suspended:'Trading is suspended',noConn:'Waiting for connection…'}[S.status]||'Not available now'}
+function closePos(id,instant){const p=S.pos.find(x=>x.id===id);if(!p)return;if(!canModify()){toast(closedMsg(),true);return}if(!instant){openOver('cpos',{id});render();return}
  S.busy='close:'+id;render();setTimeout(()=>{S.busy=null;const v=pl(p);realize(p);toast('Position closed: '+p.sym+' '+sideName(p.side)+' '+fv(p.vol)+' · '+money(v));render()},instant?350:900)}
-function cancelOrd(id,ok){const o=S.ord.find(x=>x.id===id);if(!o)return;if(!ok&&!S.oneTap){S.sheet='cord';S.sd={id};S.pop=null;render();return}S.busy='close:o'+id;render();setTimeout(()=>{S.busy=null;S.ord=S.ord.filter(x=>x!==o);if(S.sel&&S.sel.k==='o'&&S.sel.id===id)exitPanel();toast('Order cancelled: '+o.sym+' '+ordName(o)+' '+fv(o.vol));render()},800)}
+function cancelOrd(id,ok){const o=S.ord.find(x=>x.id===id);if(!o)return;if(!ok&&!S.oneTap){openOver('cord',{id});render();return}S.busy='close:o'+id;render();setTimeout(()=>{S.busy=null;S.ord=S.ord.filter(x=>x!==o);if(S.sel&&S.sel.k==='o'&&S.sel.id===id)exitPanel();toast('Order cancelled: '+o.sym+' '+ordName(o)+' '+fv(o.vol));render()},800)}
 const NEXT_ERR={rq:'Order not placed: price changed',vol:'Volume is outside the allowed limits',lim:'Open positions limit reached',lvl:'Invalid TP or SL price',exp:'Invalid expiration date'};
 function submitNew(){const d=S.d;S.busy='cta';S.err=null;render();
  setTimeout(()=>{
@@ -1309,7 +1356,8 @@ function act(a){const parts=a.split(':');const k=parts[0],x=parts[1],y=parts[2];
  case 'tool':if(x==='set'){S.tfx=false;S.sheet='more';break}toast({type:'Chart type',ind:'Indicators',draw:'Drawing tools',ai:'AI analysis'}[x]+' are outside this prototype');return;
  case 'plist':{const tab=S.mode==='edit'&&S.sel?S.sel.k:(myPos().length?'p':'o');if(S.mode==='edit'){S.tfx=false;animOut(()=>{exitPanel();S.sheet='plist';S.sd={tab};if(S.plErr)plLoad(true)});return}S.sheet='plist';S.sd={tab};S.pop=null;if(S.plErr)plLoad(true);break}
  case 'plretry':S.plErr=false;$('#c-pl').checked=false;plLoad(false);break;
- case 'closeall':S.sd={filter:'all',orders:S.sheet==='plist'&&S.sd.tab==='o'};S.sheet='closeall';break;
+ case 'closeall':{const ord=S.sheet==='plist'&&S.sd.tab==='o';if(!ord&&!canModify()&&myPos().length){toast(closedMsg(),true);return}openOver('closeall',{filter:'all',orders:ord});break}
+ case 'cx':toast(closedMsg(),true);return;
  case 'info':infoOpen();return;
  case 'exit':minimize();return;
  case 'instr':swOpen();return;
@@ -1368,13 +1416,13 @@ function act(a){const parts=a.split(':');const k=parts[0],x=parts[1],y=parts[2];
  case 'pfull':S.sd.full=!S.sd.full;break;
  case 'tab':S.sd.tab=x;break;
  case 'row':if(swiped)return;startEdit(x,+y);return;
- case 'sw':if(x==='mod')startEdit('p',+y);else closePos(+y,true);return;
+ case 'sw':if(x==='mod')startEdit('p',+y);else closePos(+y,S.oneTap);return;
  case 'cancel':cancelOrd(+y);return;
  case 'ca':
   if(x==='f'){S.sd.filter=y;break}
-  if(x==='go'){const P=myPos();if(!P.length||S.sd.orders){const O=myOrd();S.busy='ca';render();setTimeout(()=>{S.busy=null;S.ord=S.ord.filter(o=>o.sym!==S.sym);S.sheet=null;exitPanel();toast(O.length+' order'+(O.length>1?'s':'')+' cancelled');render()},900);return}
-   const sel=P.filter(fl[S.sd.filter||'all']);if(!canModify()){toast('Closing isn\'t available right now',true);return}
-   S.busy='ca';render();setTimeout(()=>{S.busy=null;const v=totalPL(sel);sel.forEach(realize);S.sheet=null;toast(sel.length+' position'+(sel.length>1?'s':'')+' closed · '+money(v));render()},1000);return}
+  if(x==='go'){const P=myPos();if(!P.length||S.sd.orders){const O=myOrd();S.busy='ca';render();setTimeout(()=>{S.busy=null;S.ord=S.ord.filter(o=>o.sym!==S.sym);backOrClose();exitPanel();toast(O.length+' order'+(O.length>1?'s':'')+' cancelled');render()},900);return}
+   const sel=P.filter(fl[S.sd.filter||'all']);if(!canModify()){toast(closedMsg(),true);return}
+   S.busy='ca';render();setTimeout(()=>{S.busy=null;const v=totalPL(sel);sel.forEach(realize);backOrClose();toast(sel.length+' position'+(sel.length>1?'s':'')+' closed · '+money(v));render()},1000);return}
   break;
  case 'swclose':swSet('closed');return;
  case 'swcat':{const c=x;S.sw.cat=c;if(!loaded.has(c)){loaded.add(c);S.sw.loading=true;renderSw(false);setTimeout(()=>{if(S.sw){S.sw.loading=false;renderSw(false)}},600)}else renderSw(false);return}
@@ -1452,16 +1500,25 @@ ov.addEventListener('pointerup',()=>{if(!OP)return;const o=OP;OP=null;if(o.drag)
 ov.addEventListener('pointercancel',()=>{OP=null;S.frz=null;S.drag=null});
 ov.addEventListener('click',e=>{if(S.kp&&!e.target.closest('[data-o]')&&!e.target.closest('.tfc')&&!e.target.closest('.latest')){S.pop=null;animOut(()=>{S.kp=null})}});
 
+/* positions sheet grabber: tap toggles, swipe up = full, swipe down = half / close */
+let GR=null;
+layer.addEventListener('pointerdown',e=>{const g=e.target.closest('.psheet .gr');if(!g)return;GR={y0:e.clientY,sh:g.parentNode,dy:0};try{g.setPointerCapture(e.pointerId)}catch(_){}});
+layer.addEventListener('pointermove',e=>{if(!GR)return;GR.dy=(e.clientY-GR.y0)/SC;GR.sh.style.transition='none';GR.sh.style.transform='translateY('+Math.max(0,GR.dy)+'px)'});
+layer.addEventListener('pointerup',()=>{if(!GR)return;const g=GR;GR=null;g.sh.style.transition='';g.sh.style.transform='';const full=!!S.sd.full;
+ if(Math.abs(g.dy)<6){S.sd.full=!full;render();return}
+ if(g.dy<0){if(!full){S.sd.full=true;render()}return}
+ if(full&&g.dy<260){S.sd.full=false;render();return}
+ closeLayer()});
 /* swipe in positions list */
 let SW=null;
 layer.addEventListener('pointerdown',e=>{const c=e.target.closest('.sw-c[data-sw]');if(!c)return;SW={c,x0:e.clientX,y0:e.clientY,ox:parseFloat(c.dataset.ox||0),dx:0,on:false}});
 layer.addEventListener('pointermove',e=>{if(!SW)return;const dx=(e.clientX-SW.x0)/SC,dy=(e.clientY-SW.y0)/SC;if(!SW.on){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){SW.on=true;SW.c.classList.add('drag');try{SW.c.setPointerCapture(e.pointerId)}catch(_){}}else return}SW.dx=Math.min(0,SW.ox+dx);SW.c.style.transform='translateX('+SW.dx+'px)'});
 layer.addEventListener('pointerup',()=>{if(!SW)return;const s=SW;SW=null;if(!s.on)return;swiped=true;setTimeout(()=>swiped=false,50);s.c.classList.remove('drag');const id=+s.c.dataset.sw;
- if(s.dx<-250){s.c.style.transform='translateX(-110%)';setTimeout(()=>closePos(id,true),180)}else if(s.dx<-60){s.c.style.transform='translateX(-160px)';s.c.dataset.ox=-160}else{s.c.style.transform='';s.c.dataset.ox=0}});
+ if(s.dx<-250){if(S.oneTap){s.c.style.transform='translateX(-110%)';setTimeout(()=>closePos(id,true),180)}else{s.c.style.transform='';s.c.dataset.ox=0;closePos(id,false)}}else if(s.dx<-60){s.c.style.transform='translateX(-160px)';s.c.dataset.ox=-160}else{s.c.style.transform='';s.c.dataset.ox=0}});
 
 /* ================= controls ================= */
 $('#c-st').innerHTML=STATUSES.map(([k,t])=>'<label><input type="radio" name="st" value="'+k+'"'+(k==='ok'?' checked':'')+'> '+t+'</label>').join('');
-$('#c-st').addEventListener('change',e=>{S.status=e.target.value;S.err=null;render();if(info.classList.contains('on')){const m=$('#iscroll .mkt');if(m)m.outerHTML=mktCard()}});
+$('#c-st').addEventListener('change',e=>{S.status=e.target.value;S.err=null;render();if(S.mode==='edit'&&['closedTime','closedDate','break'].includes(S.status)&&changed())setTimeout(()=>toast('Market closed. Your changes are kept — save them when it opens'),60);if(info.classList.contains('on')){const m=$('#iscroll .mkt');if(m)m.outerHTML=mktCard()}});
 $('#c-ot').addEventListener('change',e=>{if(e.target.checked&&!S.oneTap){e.target.checked=false;exitPanel();if(!S.otAsked)S.sheet='otconfirm';else{S.oneTap=true;toast('One-tap trading is on')}}else if(!e.target.checked)S.oneTap=false;render()});
 $('#c-next').addEventListener('change',e=>{S.next=e.target.value});
 $('#c-pl').addEventListener('change',e=>{S.plErr=e.target.checked});
