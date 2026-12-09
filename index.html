@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Finex Trade Prototype</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>(function(){var q=location.search+location.hash;var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;var small=Math.min(screen.width,screen.height)<=520;if(!/desktop/.test(q)&&(/app/.test(q)||(coarse&&small)))document.documentElement.classList.add('app')})()</script>
+<script>(function(){var q=location.search+location.hash;var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;var small=Math.min(screen.width,screen.height)<=520;if(!/desktop/.test(q)&&(/app/.test(q)||(coarse&&small)))document.documentElement.classList.add('app');if(/[?&#]test\b/.test(q))document.documentElement.classList.add('test')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -669,6 +670,10 @@ html.app .sb,html.app .island,html.app .homei,html.app .land .lisl,html.app .lan
 .tvb{left:8px;width:30px;height:30px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px var(--shadow)}
 .leaving2 .sheet.top{transform:translateY(100%)}.leaving2 .scrim.top{opacity:0}
 .toast{white-space:normal;width:max-content;max-width:calc(var(--W) - 32px)}
+
+/* respondent test mode (?test): no dev panel, no Prod/Redesign switch */
+html.test .ctrl,html.test .vsw{display:none!important}
+html.test .stage{justify-content:center}
 </style>
 
 <div class="stage">
@@ -1652,7 +1657,7 @@ const BF=(()=>{
   S.ver=v;phone.classList.toggle('old',old);document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#ctrl').classList.toggle('isold',old)}
  document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
  return {set,go,get cur(){return cur},get col(){return col}}})();
-mk('EURUSD');fit();preset('one');if(APP){const a=Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight);if(a<1.95)setDevice(true);VPL=innerWidth>innerHeight;if(VPL)setLand(true)}setInterval(tick,900);
+mk('EURUSD');fit();preset('one');if(document.documentElement.classList.contains('test')){document.title='Finex';const qs=location.search+location.hash;const pm=qs.match(/[?&#]p=(empty|one|many|group|groupo|orders)\b/);if(pm)preset(pm[1]);if(/[?&#]onetap\b/.test(qs)){S.oneTap=true;S.otAsked=true}render()}if(APP){const a=Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight);if(a<1.95)setDevice(true);VPL=innerWidth>innerHeight;if(VPL)setLand(true)}setInterval(tick,900);
 })();
 </script>
 
