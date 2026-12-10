@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>(function(){var q=location.search+location.hash;var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;var small=Math.min(screen.width,screen.height)<=520;if(!/desktop/.test(q)&&(/app/.test(q)||(coarse&&small)))document.documentElement.classList.add('app');if(/[?&#]test\b/.test(q))document.documentElement.classList.add('test')})()</script>
+<script>(function(){var q=location.search+location.hash;var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;var small=Math.min(screen.width,screen.height)<=520;if(!/desktop/.test(q)&&(/app/.test(q)||(coarse&&small)))document.documentElement.classList.add('app');if(/[?&#]test\b/.test(q))document.documentElement.classList.add('test');var pn=location.pathname,vm=pn.match(/\/v([12])\/?$/)||q.match(/[?&#]v=([12])\b/);if(vm){if(/\/v[12]\/$/.test(pn)){location.replace(pn.replace(/\/$/,'')+location.search+location.hash);return}window.FX_VARIANT=vm[1];document.documentElement.classList.add('test');if(/\/v[12]$/.test(pn)){var ml=document.querySelector('link[rel=manifest]');if(ml)ml.href='/v'+vm[1]+'.webmanifest';var il=document.querySelector('link[rel=apple-touch-icon]');if(il)il.href='/apple-touch-icon.png'}}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -682,13 +682,15 @@ html.test .intro.gone{display:none}
 .intro svg{margin-top:-56px}
 .intro-go{display:flex;align-items:center;justify-content:center;text-align:center;position:static;width:205px;margin-top:48px;height:56px;border-radius:12px;background:var(--primary);color:var(--on-primary);font:inherit;font-size:16px;line-height:24px;font-weight:400;border:0;cursor:pointer}
 .intro-go:active{filter:brightness(.95)}
+.intro-ver{margin-top:16px;font-size:14px;line-height:20px;color:var(--c2);text-align:center}
+.intro-ver:empty{display:none}
 .intro-rst{display:none;position:absolute;left:0;top:0;width:64px;height:44px;z-index:210}
 html.test .intro-rst{display:block}
 </style>
 
 <div class="stage">
   <div class="phone-wrap" id="pw"><div class="land" id="land"><canvas class="a" id="lcv" style="left:0;top:0"></canvas><div class="a lov" id="lov"></div><div class="a lleg legend" id="lleg" style="top:12px"></div><div class="a ltb" id="ltb"></div><div id="ltrade"></div><button class="a lexit" data-l="exit"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="#111928" stroke-width="1.7" stroke-linecap="round"/></svg></button><div class="a lisl"></div><div class="a lhome"></div><div class="a ltoast" id="ltoast"></div></div><div class="phone" id="phone">
-<div class="intro" id="intro"><svg width="205" height="48" viewBox="0 0 205 48" fill="none"><path d="M21.1 37.1L13.1 45.1L0 32V16L21.1 37.1Z" fill="#109F12"/><path d="M10.87 21.12L2.87 13.12L16 0H32L10.87 21.12Z" fill="#109F12"/><path d="M16 48H32L45.08 34.91L37.08 26.91L16 48Z" fill="#109F12"/><path d="M26.89 10.89L34.89 2.89L48 16V32L26.89 10.89Z" fill="#109F12"/><path d="M23.98 13.81L13.77 24.02L23.98 34.23L34.19 24.02L23.98 13.81Z" fill="#FBC02D"/><path d="M66 42V6H88.21V12.8H72.86V20.6H85.18V27.4H72.86V42H66Z" fill="#111928"/><path d="M93.27 42V6H100.13V42H93.27Z" fill="#111928"/><path d="M107.7 42V6H114.66L130.46 30V6H137.43V42H130.46L114.66 18V42H107.7Z" fill="#111928"/><path d="M144.47 42V6H168.19V12.35H151.33V20.05H165.16V26.4H151.33V35.65H168.19V42H144.47Z" fill="#111928"/><path d="M171.21 42L183.43 23.8L171.56 6H179.99L187.72 18L195.34 6H203.82L191.96 23.8L204.12 42H195.69L187.72 29.6L179.69 42H171.21Z" fill="#111928"/></svg><button class="intro-go" id="introGo">Start</button></div><div class="intro-rst" id="introRst"></div>
+<div class="intro" id="intro"><svg width="205" height="48" viewBox="0 0 205 48" fill="none"><path d="M21.1 37.1L13.1 45.1L0 32V16L21.1 37.1Z" fill="#109F12"/><path d="M10.87 21.12L2.87 13.12L16 0H32L10.87 21.12Z" fill="#109F12"/><path d="M16 48H32L45.08 34.91L37.08 26.91L16 48Z" fill="#109F12"/><path d="M26.89 10.89L34.89 2.89L48 16V32L26.89 10.89Z" fill="#109F12"/><path d="M23.98 13.81L13.77 24.02L23.98 34.23L34.19 24.02L23.98 13.81Z" fill="#FBC02D"/><path d="M66 42V6H88.21V12.8H72.86V20.6H85.18V27.4H72.86V42H66Z" fill="#111928"/><path d="M93.27 42V6H100.13V42H93.27Z" fill="#111928"/><path d="M107.7 42V6H114.66L130.46 30V6H137.43V42H130.46L114.66 18V42H107.7Z" fill="#111928"/><path d="M144.47 42V6H168.19V12.35H151.33V20.05H165.16V26.4H151.33V35.65H168.19V42H144.47Z" fill="#111928"/><path d="M171.21 42L183.43 23.8L171.56 6H179.99L187.72 18L195.34 6H203.82L191.96 23.8L204.12 42H195.69L187.72 29.6L179.69 42H171.21Z" fill="#111928"/></svg><button class="intro-go" id="introGo">Start</button><div class="intro-ver" id="introVer"></div></div><div class="intro-rst" id="introRst"></div>
     <canvas class="a" id="cv"></canvas>
     <div class="a ov" id="ov"></div>
     <div class="a taxis" id="taxis"></div>
@@ -1668,7 +1670,7 @@ const BF=(()=>{
   S.ver=v;phone.classList.toggle('old',old);document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#ctrl').classList.toggle('isold',old)}
  document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
  return {set,go,get cur(){return cur},get col(){return col}}})();
-mk('EURUSD');fit();preset('one');if(document.documentElement.classList.contains('test')){document.title='Finex';const qs=location.search+location.hash;const pm=qs.match(/[?&#]p=(empty|one|many|group|groupo|orders)\b/);if(pm)preset(pm[1]);if(/[?&#]onetap\b/.test(qs)){S.oneTap=true;S.otAsked=true}render()}if(APP){const a=Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight);if(a<1.95)setDevice(true);VPL=innerWidth>innerHeight;if(VPL)setLand(true)}setInterval(tick,900);
+mk('EURUSD');fit();preset('one');if(document.documentElement.classList.contains('test')){document.title='Finex';const qs=location.search+location.hash;const pm=qs.match(/[?&#]p=(empty|one|many|group|groupo|orders)\b/);if(pm)preset(pm[1]);if(/[?&#]onetap\b/.test(qs)){S.oneTap=true;S.otAsked=true}/* separate respondent versions: /v1 = one-tap trading already on, /v2 = off */const FV=window.FX_VARIANT;if(FV){S.oneTap=FV==='1';S.otAsked=FV==='1';const iv=document.getElementById('introVer');if(iv)iv.textContent='Version '+FV}render()}if(APP){const a=Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight);if(a<1.95)setDevice(true);VPL=innerWidth>innerHeight;if(VPL)setLand(true)}setInterval(tick,900);
 })();
 
 /* respondent start screen: Start hides it; 3 quick taps on the top-left corner (or Shift+R) restart the prototype */
