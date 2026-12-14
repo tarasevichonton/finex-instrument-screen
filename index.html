@@ -588,7 +588,7 @@ html.app .sb,html.app .island,html.app .homei,html.app .land .lisl,html.app .lan
 .cap12.wrn,.cap14.wrn{color:var(--attention)}
 .cap12.err,.cap14.err{color:var(--neg)}
 .ppill .x{color:var(--c1)!important}
-.grip{border-radius:50%!important;box-shadow:none!important}
+.grip{border-radius:50%!important}
 .grip svg{display:block}
 .dsb{background:var(--bg2)!important;color:var(--c3)!important;pointer-events:none}
 .dsb b,.dsb span{color:var(--c3)!important}
@@ -768,7 +768,7 @@ html.test .intro-rst{display:block}
       <li>В режиме панели чип «1M ›» раскрывается в инструменты графика</li>
       <li>Группа позиций и ордеров на графике → поповер, × у строки закрывает позицию, × в теге группы — шторка Close group</li>
       <li>Expires → календарь с датой и временем</li>
-      <li>× на линии TP/SL в редактировании: первый тап — «Tap again to close», второй удаляет; под Save changes видно, что изменится</li>
+      <li>× на линии TP/SL снимает уровень сразу; под Save changes видно, что изменится. При вводе одного уровня второй приглушается</li>
       <li>Ответ сервера на следующую сделку и события — в блоке «Ошибки и события»</li>
     </ul></section>
   </aside>
@@ -986,7 +986,7 @@ function drawChart(){
  if(S.showLvls)[...myPos(),...myOrd()].forEach(i=>{if(i.tp!=null)chipY.push(y(i.tp));if(i.sl!=null)chipY.push(y(i.sl))});
  for(let v=Math.ceil(lo/st)*st;v<hi;v+=st){const yy=Math.round(y(v))+.5;if(yy<top+4||yy>axTop-4)continue;g.strokeStyle='#e3e7ed';g.beginPath();g.moveTo(0,yy);g.lineTo(SX,yy);g.stroke();if(chipY.some(cy=>Math.abs(cy-yy)<20))continue;g.fillStyle='#111928';g.fillText(fp(v),SX+6,yy)}
  g.fillStyle='#e3e7ed';g.fillRect(SX,top,1,axTop-top);
- const c=ctx();if(c){const e=y(c.entry);[['tp','rgba(0,175,59,.2)'],['sl','rgba(224,54,54,.2)']].forEach(([f,col])=>{const v=c.obj[f];if(v!=null){const yy=y(v);g.fillStyle=col;g.fillRect(0,Math.min(e,yy),W-57,Math.abs(yy-e))}})}
+ const c=ctx();if(c){const e=y(c.entry);[['tp','0,175,59'],['sl','224,54,54']].forEach(([f,rgb])=>{const v=c.obj[f];if(v!=null){const kf=S.kp&&(S.kp.f==='tp'||S.kp.f==='sl')?S.kp.f:null;const yy=y(v);g.fillStyle='rgba('+rgb+','+(kf&&kf!==f?'.06':'.2')+')';g.fillRect(0,Math.min(e,yy),W-57,Math.abs(yy-e))}})}
  const x0=W-78-(cs.length-1)*10;
  cs.forEach((k,i)=>{const x=x0+i*10;const up=k.c>=k.o;g.fillStyle=up?'#14b215':'#ea3939';g.fillRect(x+3,y(k.h),1,Math.max(1,y(k.l)-y(k.h)));const y1=y(Math.max(k.o,k.c)),y2=y(Math.min(k.o,k.c));g.fillRect(x,y1,7,Math.max(1,y2-y1))});
  const tx=$('#taxis');tx.style.top=axTop+'px';let th='';
@@ -1007,7 +1007,7 @@ function drawOverlay(){
  const lnD=(v,col,fade)=>{h+='<div class="lvln" style="top:'+y(v)+'px;'+dsh(col,4,3)+(fade?';opacity:.3':'')+'"></div>'};
  const chip=(v,txt,col,tc,filled,fade)=>{h+='<div class="pl'+(filled?'':' o')+'" style="top:'+y(v)+'px;color:'+(filled?'#fff':tc)+';'+(filled?'background:'+col:'box-shadow:inset 0 0 0 1px '+col)+(fade?';opacity:.3':'')+'">'+txt+'</div>'};
  const lab=(v,txt,col,fade)=>{h+='<div class="lab" style="top:'+y(v)+'px;color:'+col+(fade?';opacity:.3':'')+'">'+txt+'</div>'};
- const grip=(v,col,a)=>{h+='<div class="grip" data-o="'+a+'" style="top:'+y(v)+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'">'+ARW+'</div>'};
+ const grip=(v,col,a,fade)=>{h+='<div class="grip" data-o="'+a+'" style="top:'+y(v)+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+(fade?';opacity:.3':'')+'">'+ARW+'</div>'};
  const hit=(v,a)=>{h+='<div class="hit" data-o="'+a+'" style="top:'+y(v)+'px"></div>'};
  const P0=myPos(),O0=myOrd();const idl=mode==='idle'&&!S.kp;const av=[];
  if(idl&&S.showEntry){P0.forEach(p=>av.push(p.open));O0.forEach(o=>av.push(o.price))}
@@ -1047,13 +1047,13 @@ function drawOverlay(){
    h+='<div class="tg" data-o="drag:price" style="top:'+ey+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'"><span class="ty">'+pname({side:o.side,price:S.e.price})+' '+fv(o.vol)+'</span>'+(lock?'':'<span class="dv"></span><span class="rm" data-o="x:o:'+o.id+'">'+I.x12+'</span>')+'</div>';
    if(!lock)grip(c.entry,col,'drag:price');
   }
-  ['tp','sl'].forEach(f=>{const v=c.obj[f];const col=f==='tp'?LC.grn:LC.red;
-   if(v==null){if(lock)return;const yy=ey+((f==='tp')===(dir>0)?-29:29);h+='<div class="pull" data-o="add:'+f+'" style="top:'+yy+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'">+ '+f.toUpperCase()+'</div>';return}
+  const kpF=S.kp&&(S.kp.f==='tp'||S.kp.f==='sl')?S.kp.f:null;
+  ['tp','sl'].forEach(f=>{const v=c.obj[f];const col=f==='tp'?LC.grn:LC.red;const dim=!!(kpF&&kpF!==f),op=dim?';opacity:.3':'';
+   if(v==null){if(lock)return;const yy=ey+((f==='tp')===(dir>0)?-29:29);h+='<div class="pull" data-o="add:'+f+'" style="top:'+yy+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+op+'">+ '+f.toUpperCase()+'</div>';return}
    const ok=lvlValid(f,v,c),cc=ok?col:LC.red,inf=lvlInfo(f,v,c);
-   lnD(v,cc);chip(v,fp(v),cc,cc,false);hit(v,'drag:'+f);
-   if(S.rmArm===f&&S.mode==='edit'&&!lock)h+='<div class="tg" data-o="rm:'+f+'" style="top:'+y(v)+'px;background:'+cc+';color:#fff;cursor:pointer;z-index:3"><span class="ty" style="padding:0 8px">Tap again to close '+f.toUpperCase()+'</span></div>';
-   else h+='<div class="tg" data-o="drag:'+f+'" style="top:'+y(v)+'px;color:'+cc+';box-shadow:inset 0 0 0 1px '+cc+'"><span class="ty">'+f.toUpperCase()+'</span><span class="vl">'+money(inf.m)+' · '+Math.abs(inf.pips).toFixed(1)+' pips</span>'+(lock?'':'<span class="dv"></span><span class="rm" data-o="rm:'+f+'">'+I.x12+'</span>')+'</div>';
-   if(!lock)grip(v,cc,'drag:'+f)});
+   lnD(v,cc,dim);chip(v,fp(v),cc,cc,false,dim);hit(v,'drag:'+f);
+   h+='<div class="tg" data-o="drag:'+f+'" style="top:'+y(v)+'px;color:'+cc+';box-shadow:inset 0 0 0 1px '+cc+op+'"><span class="ty">'+f.toUpperCase()+'</span><span class="vl">'+money(inf.m)+' · '+Math.abs(inf.pips).toFixed(1)+' pips</span>'+(lock?'':'<span class="dv"></span><span class="rm" data-o="rm:'+f+'">'+I.x12+'</span>')+'</div>';
+   if(!lock)grip(v,cc,'drag:'+f,dim)});
  }
  offL.forEach(x=>(x.top?offT:offB).push(x));
  if(offT.length)h+='<div class="offs" data-o="'+offAttr(offT)+'" style="top:'+(pT-2)+'px">↑ '+offText(offT)+'</div>';
@@ -1555,7 +1555,6 @@ ov.addEventListener('pointerup',()=>{if(!OP)return;const o=OP;OP=null;if(o.drag)
  if(k==='sel'){if(S.mode==='new')return;startEdit(x,+y)}
  else if(k==='grp'){S.pop={t:'grp',ids:x.split(',').map(Number),y:(o.y0-phone.getBoundingClientRect().top)/SC+14};render()}
  else if(k==='x'){if(x==='p')closePos(+y,S.oneTap);else cancelOrd(+y)}
- else if(k==='rm'&&S.mode==='edit'&&S.rmArm!==x){S.rmArm=x;clearTimeout(S.rmT);S.rmT=setTimeout(()=>{if(S.rmArm){S.rmArm=null;drawChart()}},3000);drawChart()}
  else if(k==='add'||k==='rm')act(k+':'+x);
  else if(k==='drag')openKp(x)});
 ov.addEventListener('pointercancel',()=>{OP=null;S.frz=null;S.drag=null});
