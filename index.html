@@ -999,7 +999,7 @@ const AL_UP='<svg width="9" height="8" viewBox="25 7 9 8" fill="none"><path d="M
 const AL_DN='<svg width="9" height="8" viewBox="25 7 9 8" fill="none"><path d="M29.5001 14.3996L25.6001 7.59961H33.4001L29.5001 14.3996Z" fill="currentColor"/></svg>';
 const ARRU='<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 14.5V5.5M14 9.5L10 5.5L6 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ARRD='<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 5.5V14.5M14 10.5L10 14.5L6 10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const entryX=p=>Math.max(8,313-(p.bar||0)*10);
+const entryX=p=>313-(p.bar||0)*10;
 function offItem(x){const it=x.k==='p'?S.pos.find(p=>p.id===x.id):S.ord.find(o=>o.id===x.id);return it||null}
 function offPrices(list){return list.map(x=>{const it=offItem(x);if(!it)return null;return x.lv?it[x.lv]:(x.k==='p'?it.open:it.price)}).filter(v=>v!=null)}
 function offLvl(f,v,inf,col,top,dir){
@@ -1101,8 +1101,8 @@ function drawOverlay(){
    const isP=c.kind==='pos';const nm=isP?sideName(c.item.side)+' '+fv(c.item.vol):(c.kind==='ord'?pname({side:c.item.side,price:S.e.price})+' '+fv(c.item.vol):(S.d.entry==='market'?sideName(c.side)+' '+fv(c.vol):pname(S.d)+' '+fv(c.vol)));
    const pv=isP?pl(c.item):null;
    h+='<div class="offs" style="top:'+top+'px"><button class="ob" data-o="scrollto:'+dirn+'">'+(up?ARRU:ARRD)+'</button>'
-    +'<div class="ot'+(isP?' ink':'')+'"'+(isP?'':' style="box-shadow:inset 0 0 0 1px '+LC.blu+';color:'+LC.blu+'"')+'><span class="ty">'+nm+'</span>'+(pv!=null?'<span class="vl '+cls(pv)+'" data-live="pl:'+c.item.id+'">'+money(pv)+'</span>':'')+'</div></div>';
-   h+=isP?'<div class="pl" style="top:'+(top+11)+'px;background:'+LC.ink+';color:#fff">'+fp(c.entry)+'</div>'
+    +'<div class="ot"'+(isP?' style="box-shadow:inset 0 0 0 1px '+LC.g+';color:'+LC.ink+'"':' style="box-shadow:inset 0 0 0 1px '+LC.blu+';color:'+LC.blu+'"')+'><span class="ty">'+nm+'</span>'+(pv!=null?'<span class="vl '+cls(pv)+'" data-live="pl:'+c.item.id+'">'+money(pv)+'</span>':'')+'</div></div>';
+   h+=isP?'<div class="pl o" style="top:'+(top+11)+'px;color:'+LC.ink+';box-shadow:inset 0 0 0 1px '+LC.g+'">'+fp(c.entry)+'</div>'
         :'<div class="pl o" style="top:'+(top+11)+'px;color:'+LC.blu+';box-shadow:inset 0 0 0 1px '+LC.blu+'">'+fp(c.entry)+'</div>';
    S._bx=8}
   else if(c.kind==='draft'){
@@ -1110,8 +1110,8 @@ function drawOverlay(){
    else{const bad=!pendValid(S.d),col=bad?LC.red:LC.blu;lnD(c.entry,col);chip(c.entry,fp(c.entry),col,col,false);hit(c.entry,'drag:price');
     h+='<div class="tg" data-o="drag:price" style="top:'+ey+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'"><span class="ty">'+pname(S.d)+' '+fv(c.vol)+'</span></div>';grip(c.entry,col,'drag:price')}
   } else if(c.kind==='pos'){const p=c.item,v=pl(p);
-   const ax=entryX(p);const bx=ax<170?ax+18:8;S._bx=bx;
-   lnS(c.entry,LC.ink);chip(c.entry,fp(p.open),LC.ink,'#fff',true);h+='<div class="dot" style="left:'+ax+'px;top:'+ey+'px"></div>';
+   const ax=entryX(p);const bx=8;S._bx=bx;
+   lnS(c.entry,LC.ink);chip(c.entry,fp(p.open),LC.ink,'#fff',true);if(ax>=160)h+='<div class="dot" style="left:'+ax+'px;top:'+ey+'px"></div>';
    h+='<div class="tg ink" style="left:'+bx+'px;top:'+ey+'px"><span class="ty">'+sideName(p.side)+' '+fv(p.vol)+'</span><span class="vl '+cls(v)+'" data-live="pl:'+p.id+'">'+money(v)+'</span>'+(busy?'<span class="rm"><span class="spin s"></span></span>':'<span class="dv"'+(lock?' style="opacity:.3"':'')+'></span><span class="rm'+(lock?' off':'')+'" data-o="x:p:'+p.id+'">'+I.x12+'</span>')+'</div>';
   } else {const o=c.item;const bad=!ordValid(o,S.e.price),col=bad?LC.red:LC.blu;
    lnD(c.entry,col);chip(c.entry,fp(c.entry),col,col,false);hit(c.entry,'drag:price');
@@ -1136,7 +1136,7 @@ function drawOverlay(){
  if(offT.length)h+=offBox(offT,offYt,'up');
  if(offB.length)h+=offBox(offB,offYb,'down');
  h+='<button class="latest" data-o="latest" style="top:'+(bot-57)+'px">↺</button><div class="tvb" style="top:'+(bot-60)+'px">'+I.tv+'</div>';
- if(mode!=='idle'||S.kp){const L=46;h+=S.tfx?'<div class="tfc x" style="left:'+Math.min(L,DEV.w-16-262)+'px;top:'+(bot-59)+'px"><button data-a="tf">'+S.tf+'</button><button data-a="tool:type">'+I.candles+'</button><button data-a="tool:ind">'+I.ind+'</button><button data-a="tool:draw">'+I.draw+'</button><button data-a="tool:ai">'+I.ai+'</button><button data-a="tool:set">'+I.gear+'</button><button data-a="tfx:0" style="color:var(--c2)">'+I.chevL14+'</button></div>':'<button class="tfc" data-a="tfx:1" style="left:'+L+'px;top:'+(bot-59)+'px">'+S.tf+'<span style="color:var(--c2);display:flex">'+I.chevR12+'</span></button>'}
+ if(mode!=='idle'||S.kp){const L=46;h+=S.tfx?'<div class="tfc x" style="left:'+Math.min(L,DEV.w-16-262)+'px;top:'+(bot-59)+'px"><button data-a="tf">'+S.tf+'</button><button data-a="tool:type">'+I.candles+'</button><button data-a="tool:ind">'+I.ind+'</button><button data-a="tool:draw">'+I.draw+'</button><button data-a="tool:ai">'+I.ai+'</button><button data-a="tfx:0" style="color:var(--c2)">'+I.chevL14+'</button></div>':'<button class="tfc" data-a="tfx:1" style="left:'+L+'px;top:'+(bot-59)+'px">'+S.tf+'<span style="color:var(--c2);display:flex">'+I.chevR12+'</span></button>'}
  ov.innerHTML=h}
 
 
@@ -1494,7 +1494,7 @@ function act(a){const parts=a.split(':');const k=parts[0],x=parts[1],y=parts[2];
  case 'acctpick':{const i=+x;if(S.accts[i]===S.acct){closeLayer();return}closeLayer(()=>{switchAcct(i);toast('Switched to '+S.acct.type+' · MT5 · '+S.acct.id)});return}
  case 'gx':{const id=+y;if(S.pop){S.pop.ids=S.pop.ids.filter(i=>i!==id);if(!S.pop.ids.length)S.pop=null}if(x==='p')closePos(id,S.oneTap);else cancelOrd(id);return}
  case 'tfx':S.tfx=x==='1';break;
- case 'tool':if(x==='set'){S.tfx=false;S.sheet='more';break}toast({type:'Chart type',ind:'Indicators',draw:'Drawing tools',ai:'AI analysis'}[x]+' are outside this prototype');return;
+ case 'tool':toast({type:'Chart type',ind:'Indicators',draw:'Drawing tools',ai:'AI analysis'}[x]+' are outside this prototype');return;
  case 'plist':{const tab=S.mode==='edit'&&S.sel?S.sel.k:(myPos().length?'p':'o');if(S.mode==='edit'){S.tfx=false;animOut(()=>{exitPanel();S.sheet='plist';S.sd={tab};if(S.plErr)plLoad(true)});return}S.sheet='plist';S.sd={tab};S.pop=null;if(S.plErr)plLoad(true);break}
  case 'plretry':S.plErr=false;$('#c-pl').checked=false;plLoad(false);break;
  case 'closeall':{const ord=S.sheet==='plist'&&S.sd.tab==='o';if(!ord&&!canModify()&&myPos().length){toast(closedMsg(),true);return}openOver('closeall',{filter:'all',orders:ord});break}
