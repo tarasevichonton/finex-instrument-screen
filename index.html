@@ -728,6 +728,7 @@ html.test .intro-rst{display:block}
 .tg.al{left:auto;right:calc(var(--W) - 289px)}
 .tg.al .ty{display:flex;align-items:center;gap:5px}
 .grip.ag{left:calc(var(--W) - 99px)}
+.tfc{height:34px}
 .calist{max-height:none;overflow:visible}
 .cascroll{display:flex;flex-direction:column;gap:12px;max-height:202px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 0}
 .calist.sc{padding-top:0;gap:0}
@@ -961,6 +962,7 @@ function ctx(){
 const lvlRef=(f,c)=>{if(c.kind==='draft'&&S.d&&S.d.entry==='market'){const buy=c.side==='buy';return f==='tp'?(buy?ask():bid()):(buy?bid():ask())}return c.mkt};
 const lvlValid=(f,v,c)=>{const dir=c.side==='buy'?1:-1,m=lvlRef(f,c);return f==='tp'?(v-m)*dir>0:(m-v)*dir>0};
 function lvlErr(f,c){const dir=c.side==='buy'?1:-1;const above=(f==='tp')===(dir>0);return (f==='tp'?'TP':'SL')+' must be '+(above?'above ':'below ')+fp(lvlRef(f,c))}
+function awayPips(v,side){const m=side==='buy'?ask():bid();return (Math.abs(v-m)/pipOf()).toFixed(1)+' pips'}
 function lvlInfo(f,v,c){const dir=c.side==='buy'?1:-1;return {pips:(v-c.entry)/pipOf()*dir,m:(v-c.entry)*dir*c.vol*contract(S.sym)*usdF(S.sym)}}
 function defLvl(f,c){const dir=c.side==='buy'?1:-1,P=pipOf();if(f==='tp'){const base=dir>0?Math.max(c.entry,c.mkt):Math.min(c.entry,c.mkt);return rr(base+dir*28.2*P)}const base=dir>0?Math.min(c.entry,c.mkt):Math.max(c.entry,c.mkt);return rr(base-dir*31.8*P)}
 const ptype=d=>d.side==='buy'?(d.price<ask()?'limit':'stop'):(d.price>bid()?'limit':'stop');
@@ -1108,14 +1110,14 @@ function drawOverlay(){
   else if(c.kind==='draft'){
    if(S.d.entry==='market'){lnS(c.entry,LC.ink);chip(c.entry,fp(c.entry),LC.ink,'#fff',true);h+='<div class="ntag" style="top:'+ey+'px">'+sideName(c.side)+' '+fv(c.vol)+'</div>'}
    else{const bad=!pendValid(S.d),col=bad?LC.red:LC.blu;lnD(c.entry,col);chip(c.entry,fp(c.entry),col,col,false);hit(c.entry,'drag:price');
-    h+='<div class="tg" data-o="drag:price" style="top:'+ey+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'"><span class="ty">'+pname(S.d)+' '+fv(c.vol)+'</span></div>';grip(c.entry,col,'drag:price')}
+    h+='<div class="tg" data-o="drag:price" style="top:'+ey+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'"><span class="ty">'+pname(S.d)+' '+fv(c.vol)+'</span><span class="vl">'+awayPips(c.entry,S.d.side)+'</span></div>';grip(c.entry,col,'drag:price')}
   } else if(c.kind==='pos'){const p=c.item,v=pl(p);
    const ax=entryX(p);const bx=8;S._bx=bx;
    lnS(c.entry,LC.ink);chip(c.entry,fp(p.open),LC.ink,'#fff',true);if(ax>=160)h+='<div class="dot" style="left:'+ax+'px;top:'+ey+'px"></div>';
    h+='<div class="tg ink" style="left:'+bx+'px;top:'+ey+'px"><span class="ty">'+sideName(p.side)+' '+fv(p.vol)+'</span><span class="vl '+cls(v)+'" data-live="pl:'+p.id+'">'+money(v)+'</span>'+(busy?'<span class="rm"><span class="spin s"></span></span>':'<span class="dv"'+(lock?' style="opacity:.3"':'')+'></span><span class="rm'+(lock?' off':'')+'" data-o="x:p:'+p.id+'">'+I.x12+'</span>')+'</div>';
   } else {const o=c.item;const bad=!ordValid(o,S.e.price),col=bad?LC.red:LC.blu;
    lnD(c.entry,col);chip(c.entry,fp(c.entry),col,col,false);hit(c.entry,'drag:price');
-   h+='<div class="tg" data-o="drag:price" style="top:'+ey+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'"><span class="ty">'+pname({side:o.side,price:S.e.price})+' '+fv(o.vol)+'</span>'+(lock?'':'<span class="dv"></span><span class="rm" data-o="x:o:'+o.id+'">'+I.x12+'</span>')+'</div>';
+   h+='<div class="tg" data-o="drag:price" style="top:'+ey+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+'"><span class="ty">'+pname({side:o.side,price:S.e.price})+' '+fv(o.vol)+'</span><span class="vl">'+awayPips(S.e.price,o.side)+'</span>'+(lock?'':'<span class="dv"></span><span class="rm" data-o="x:o:'+o.id+'">'+I.x12+'</span>')+'</div>';
    if(!lock)grip(c.entry,col,'drag:price');
   }
   if(c.kind!=='pos')S._bx=8;
@@ -1289,7 +1291,7 @@ function plLoad(err){S.sd.load=true;S.sd.err=false;setTimeout(()=>{if(S.sheet===
 function sheetHTML(P,O){let h='';
  switch(S.sheet){
  case 'plist':{const tab=S.sd.tab||(P.length?'p':'o');const v=totalPL(P);
-  const cc=canModify();h='<div class="scrim" data-a="scrim"></div><div class="psheet'+(S.sd.full?' full':'')+'"><div class="gr" data-gr="1"><i></i></div><div class="ptabs"><button class="t'+(tab==='p'?' on':'')+'" data-a="tab:p">Positions · '+P.length+'</button><button class="t'+(tab==='o'?' on':'')+'" data-a="tab:o">Orders · '+O.length+'</button><span class="sp"></span>'+(S.sd.load||S.sd.err?'':tab==='p'&&P.length?'<span class="tot '+cls(v)+'" data-live="hpl">'+money(v)+'</span><button class="ca red'+(cc?'':' off')+'" data-a="'+(cc?'closeall':'cx')+'">Close all</button>':tab==='o'&&O.length?'<button class="ca" data-a="closeall">Cancel all</button>':'')+'</div>'+plPlaque()+'<div class="plist">'+
+  const cc=canModify();h='<div class="scrim" data-a="scrim"></div><div class="psheet'+(S.sd.full?' full':'')+'"><div class="gr" data-gr="1"><i></i></div><div class="ptabs"><button class="t'+(tab==='p'?' on':'')+'" data-a="tab:p">Positions · '+P.length+'</button><button class="t'+(tab==='o'?' on':'')+'" data-a="tab:o">Orders · '+O.length+'</button><span class="sp"></span>'+(S.sd.load||S.sd.err?'':tab==='p'&&P.length>1?'<span class="tot '+cls(v)+'" data-live="hpl">'+money(v)+'</span><button class="ca red'+(cc?'':' off')+'" data-a="'+(cc?'closeall':'cx')+'">Close all</button>':tab==='o'&&O.length>1?'<button class="ca" data-a="closeall">Cancel all</button>':'')+'</div>'+plPlaque()+'<div class="plist">'+
   (S.sd.load?PLSK:S.sd.err?'<div class="iempty" style="padding:8px 24px 20px"><h4>Couldn’t load '+(tab==='p'?'positions':'orders')+'</h4>Check your connection<br><button class="tryb" data-a="plretry">Try again</button></div>':tab==='p'?(P.length?P.map(p=>'<div class="sw">'+(cc?'<div class="sw-acts"><button class="m" data-a="sw:mod:'+p.id+'">Modify</button><button class="c" data-a="sw:close:'+p.id+'">Close</button></div>':'')+'<div class="sw-c"'+(cc?' data-sw="'+p.id+'"':'')+' data-a="row:p:'+p.id+'"><span class="n">'+sideName(p.side)+' '+fv(p.vol)+'</span><span class="p">'+fp(p.open)+'</span><span class="bd">'+(p.tp!=null?'<span>TP</span>':'')+(p.sl!=null?'<span>SL</span>':'')+'</span><span class="r '+cls(pl(p))+'" data-live="pl:'+p.id+'">'+(S.busy==='close:'+p.id?'<span class="spin s"></span>':money(pl(p)))+'</span><button class="rx'+(cc?'':' off')+'" data-a="'+(cc?'px:'+p.id:'cx')+'">'+I.x16+'</button></div></div>').join(''):'<div class="iempty" style="padding:20px">No open positions on '+S.sym+'</div>')
   :(O.length?O.map(o=>'<div class="sw"><div class="sw-c" data-a="row:o:'+o.id+'"><span class="n">'+ordName(o)+' '+fv(o.vol)+'</span><span class="p">'+fp(o.price)+'</span><span class="bd"></span><span class="r mut">'+(S.busy==='close:o'+o.id?'<span class="spin s"></span>':(Math.abs(o.price-(o.side==='buy'?ask():bid()))/pipOf()).toFixed(1)+' pips')+'</span><button class="rx" data-a="cancel:o:'+o.id+'">'+I.x16+'</button></div></div>').join(''):'<div class="iempty" style="padding:20px">No pending orders on '+S.sym+'</div>'))+'</div></div>';break}
 
