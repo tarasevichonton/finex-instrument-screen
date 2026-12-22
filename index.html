@@ -770,7 +770,7 @@ html.test .intro-rst{display:block}
     <p class="lead">Сценарии и состояния страницы draft 2 (сверено с макетами 2 декабря), Info screen и переключение инструмента из файла Info &amp; Instrument switcher. Всё кликается в телефоне; здесь — состояния, которые сложно вызвать руками.</p>
     <section><h2>Версия дизайна</h2><div class="bs" id="vers"><button data-v="old">Прод</button><button data-v="new" class="on">Редизайн</button></div></section>
     <section><h2>Позиции на старте</h2><div class="bs" id="presets">
-      <button data-p="empty">Пусто</button><button data-p="one">1 позиция</button><button data-p="many">3 позиции + 2 ордера</button><button data-p="group">7 позиций · группы</button><button data-p="groupo">Группа с ордерами</button><button data-p="orders">Только ордера</button>
+      <button data-p="empty">Пусто</button><button data-p="one">1 позиция</button><button data-p="many">3 позиции + 2 ордера</button><button data-p="group">7 позиций · группы</button><button data-p="groupo">Группа с ордерами</button><button data-p="test">Тест</button><button data-p="orders">Только ордера</button>
     </div></section>
     <section><h2>Устройство</h2><div class="bs" id="devs"><button data-d="x" class="on">iPhone 15 · 393×852</button><button data-d="se">iPhone SE · 375×667</button><button data-d="land">Горизонтальный график</button></div></section>
     <section><h2>One-tap trading</h2><label><input type="checkbox" id="c-ot"> Включён (первое включение — через подтверждение)</label></section>
@@ -901,7 +901,7 @@ const S={sym:'EURUSD',tf:'1M',mk:{},balance:39430.13,pos:[],ord:[],nid:1,
  busy:null,sheet:null,sd:{},pop:null,err:null,tipShown:false,frz:null,drag:null,tick:0,
  saved:new Set(['EURUSD','GBPUSD','XAUUSD','BTCUSD','USDJPY','AUDUSD','US30','EURGBP','EURJPY']),recent:['EURUSD','XAUUSD','GBPUSD'],
  sw:null,loadErr:false,land:false,tfx:false,_lm:null,_ls:null,showEntry:true,showLvls:false,
- alerts:[],selA:null,showAlerts:true};
+ alerts:[],selA:null,showAlerts:false};
 const myAlerts=()=>S.alerts.filter(a=>a.sym===S.sym);
 S.accts=[{type:'Real',id:'12345678'},{type:'Real',id:'87654321',balance:1200,pos:[],ord:[]},{type:'Demo',id:'50112233',balance:10000,pos:[],ord:[]}];S.acct=S.accts[0];
 function switchAcct(i){const cur=S.acct;cur.balance=S.balance;cur.pos=S.pos;cur.ord=S.ord;const n=S.accts[i];S.acct=n;S.balance=n.balance;S.pos=n.pos||[];S.ord=n.ord||[];exitPanel()}
@@ -956,6 +956,7 @@ function preset(name){if(S.ver==='old')BF.set('new');S.view=null;S.alerts=[];S.s
  if(name==='groupo'){O('buy','limit',0.01,-0.00470);O('buy','limit',0.02,-0.00464)}
  if(name==='group'||name==='groupo'){P('sell',0.03,0.00600,'EURUSD',1);P('sell',0.03,0.00606,'EURUSD',5);P('buy',0.01,-0.00461,'EURUSD',9);P('buy',0.02,-0.00468,'EURUSD',14);P('buy',0.01,-0.00465,'EURUSD',19);P('sell',0.02,-0.00036,'EURUSD',23);P('buy',0.10,-0.01216,'EURUSD',28)}
  if(name==='orders'){O('buy','limit',0.01,-0.00418);O('sell','stop',0.02,-0.00716)}
+ if(name==='test'){P('buy',0.02,-0.00260,'EURUSD',22);P('sell',0.02,-0.00120,'EURUSD',9);P('buy',0.01,0.00280,'EURUSD',27);P('sell',0.01,0.00580,'EURUSD',14);O('buy','limit',0.01,-0.00330)}
  const AL=dp=>S.alerts.push({id:S.nid++,sym:'EURUSD',price:rr(b+dp),dir:dp>=0?'up':'down'});
  if(name==='many'||name==='one'){AL(0.00210);AL(-0.00260)}
  if(name==='group'||name==='groupo'){AL(0.00300)}
@@ -1076,7 +1077,7 @@ function drawOverlay(){
  const lnS=(v,col,fade)=>{h+='<div class="lvln" style="top:'+y(v)+'px;background:'+col+(fade?';opacity:.3':'')+'"></div>'};
  const lnD=(v,col,fade)=>{h+='<div class="lvln" style="top:'+y(v)+'px;'+dsh(col,4,3)+(fade?';opacity:.3':'')+'"></div>'};
  const chip=(v,txt,col,tc,filled,fade,ex)=>{h+='<div class="pl'+(filled?'':' o')+(ex?' '+ex:'')+'" style="top:'+y(v)+'px;color:'+(filled?'#fff':tc)+';'+(filled?'background:'+col:'box-shadow:inset 0 0 0 1px '+col)+(fade?';opacity:.3':'')+'">'+txt+'</div>'};
- const lab=(v,txt,col,fade)=>{h+='<div class="lab" style="top:'+y(v)+'px;color:'+col+(fade?';opacity:.3':'')+'">'+txt+'</div>'};
+ const lab=(v,txt,col,fade)=>{const yy=y(v);const shift=yy>bot-92?';left:46px':'';h+='<div class="lab" style="top:'+yy+'px'+shift+';color:'+col+(fade?';opacity:.3':'')+'">'+txt+'</div>'};
  const grip=(v,col,a,fade)=>{h+='<div class="grip" data-o="'+a+'" style="top:'+y(v)+'px;color:'+col+';box-shadow:inset 0 0 0 1px '+col+(fade?';opacity:.3':'')+'">'+ARW+'</div>'};
  const hit=(v,a)=>{h+='<div class="hit" data-o="'+a+'" style="top:'+y(v)+'px"></div>'};
  const P0=myPos(),O0=myOrd();const idl=mode==='idle'&&!S.kp;const av=[];
@@ -1209,7 +1210,7 @@ function renderMain(){
  if(S.banner&&!S.kp)h+='<div class="a bnr" style="top:'+(g0.hdr?Y(97):DEV.sb+10)+'px"><b>'+S.banner.t+'</b><a data-a="'+S.banner.a+'">'+S.banner.link+'</a></div>';
  if(S.kp){h+=renderKeypad()}
  else if(S.mode==='idle'){
-  h+='<div class="a tbar" style="top:'+B(idleCompact()?720:711)+'px"><button class="ichip" data-a="instr">'+I.star16+'<span>'+S.sym+'</span><span style="display:flex;width:16px;justify-content:center">'+I.chevR12+'</span></button><span class="sp"></span><button class="tf" data-a="tf">'+S.tf+'</button><button class="ic24" data-a="draw">'+I.draw+'</button><button class="ic24" data-a="ind">'+I.ind+'</button><button class="ic24" data-a="ai">'+I.ai+'</button><button class="ic24'+(S.pop&&S.pop.t==='menu'?' act':'')+'" data-a="more">'+I.cset+'<span class="ind"></span></button></div>';
+  h+='<div class="a tbar" style="top:'+B(idleCompact()?720:711)+'px"><button class="ichip" data-a="instr">'+I.star16+'<span>'+S.sym+'</span><span style="display:flex;width:16px;justify-content:center">'+I.chevR12+'</span></button><span class="sp"></span><button class="tf" data-a="tf">'+S.tf+'</button><button class="ic24" data-a="draw">'+I.draw+'</button><button class="ic24" data-a="ind">'+I.ind+'</button><button class="ic24" data-a="ai">'+I.ai+'</button><button class="ic24'+(S.pop&&S.pop.t==='menu'?' act':'')+'" data-a="more">'+I.cset+'</button></div>';
   if(!S.oneTap){const off=!canOpen()&&S.status!=='noMargin';const sc0=statusCap('idleOff');
    h+='<div class="a tblock'+(off?' off':'')+'" style="top:'+B(sc0?751:760)+'px"><button class="tb-s" data-a="open:sell"><span>Sell</span><b data-live="bid">'+fp(bid())+'</b></button><button class="tb-b" data-a="open:buy"><span>Buy</span><b data-live="ask">'+fp(ask())+'</b></button></div>';
    h+='<div class="a spr" style="top:'+B(sc0?769:778)+'px;'+(off?'background:transparent;color:var(--c3)':'')+'">'+(sprOf()/pipOf()).toFixed(1)+'</div>';
@@ -1844,7 +1845,7 @@ const BF=(()=>{
   S.ver=v;phone.classList.toggle('old',old);document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#ctrl').classList.toggle('isold',old)}
  document.querySelectorAll('#vers button,#vsw button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
  return {set,go,get cur(){return cur},get col(){return col}}})();
-mk('EURUSD');fit();preset('one');if(document.documentElement.classList.contains('test')){document.title='Finex';const qs=location.search+location.hash;const pm=qs.match(/[?&#]p=(empty|one|many|group|groupo|orders)\b/);if(pm)preset(pm[1]);if(/[?&#]onetap\b/.test(qs)){S.oneTap=true;S.otAsked=true}/* separate respondent versions: /v1 = one-tap trading already on, /v2 = off */const FV=window.FX_VARIANT;if(FV){S.oneTap=FV==='1';S.otAsked=FV==='1';const iv=document.getElementById('introVer');if(iv)iv.textContent='Version '+FV}render()}if(APP){const a=Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight);if(a<1.95)setDevice(true);VPL=innerWidth>innerHeight;if(VPL)setLand(true)}setInterval(tick,900);
+mk('EURUSD');fit();preset('one');if(document.documentElement.classList.contains('test')){document.title='Finex';const qs=location.search+location.hash;preset('test');const pm=qs.match(/[?&#]p=(empty|one|many|group|groupo|orders|test)\b/);if(pm)preset(pm[1]);if(/[?&#]onetap\b/.test(qs)){S.oneTap=true;S.otAsked=true}/* separate respondent versions: /v1 = one-tap trading already on, /v2 = off */const FV=window.FX_VARIANT;if(FV){S.oneTap=FV==='1';S.otAsked=FV==='1';const iv=document.getElementById('introVer');if(iv)iv.textContent='Version '+FV}render()}if(APP){const a=Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight);if(a<1.95)setDevice(true);VPL=innerWidth>innerHeight;if(VPL)setLand(true)}setInterval(tick,900);
 })();
 
 /* respondent start screen: Start hides it; 3 quick taps on the top-left corner (or Shift+R) restart the prototype */
