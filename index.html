@@ -740,6 +740,10 @@ html.test .intro-rst{display:block}
 .cascroll::-webkit-scrollbar{display:none}
 .calist.sc{padding-top:0;padding-bottom:14px;gap:0;height:221px;max-height:221px;box-sizing:border-box}
 .calist.sc .tt{margin-top:12px}
+/* панель графика и её меню — в своём композитном слое: иначе на телефоне мигают,
+   когда под ними каждые 900 мс перерисовывается canvas графика */
+.tbar,.mmenu{transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mmenu{will-change:transform,opacity}
 </style>
 
 <div class="stage">
@@ -1485,7 +1489,7 @@ function live(){document.querySelectorAll('[data-live]').forEach(el=>{const k=el
 function tick(){const m=mk(S.sym);const k=m.c[m.c.length-1];if(!['closedTime','closedDate','suspended','break'].includes(S.status))k.c=rr(k.c+gauss()*X().p*0.000032);k.h=Math.max(k.h,k.c);k.l=Math.min(k.l,k.c);
  S.tick++;if(S.tick%24===0){m.c.push({o:k.c,c:k.c,h:k.c,l:k.c,t:k.t+TFS[S.tf]*60000});m.c.shift()}
  if(!['noConn','closedTime','closedDate','suspended','break'].includes(S.status))triggers();
- if(S.land)drawLand();else if(!S.frz)drawChart();live()}
+ if(S.land)drawLand();else if(!S.frz&&!(S.pop&&S.pop.t==='menu'))drawChart();live()}
 function triggers(){const b=bid(),a=ask();let ch=false;
  myPos().forEach(p=>{const px=p.side==='buy'?b:a;const hTP=p.tp!=null&&(p.side==='buy'?px>=p.tp:px<=p.tp),hSL=p.sl!=null&&(p.side==='buy'?px<=p.sl:px>=p.sl);
   if(hTP||hSL){const v=pl(p);realize(p);toast('Closed by '+(hTP?'Take Profit':'Stop Loss')+': '+S.sym+' '+sideName(p.side)+' '+fv(p.vol)+' · '+money(v));ch=true}});
