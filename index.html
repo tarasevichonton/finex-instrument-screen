@@ -462,6 +462,7 @@ html.app .vsw{display:flex}
 .gro .sp{flex:1} .gro .gd{width:1px;height:14px;background:var(--div)} .gro .v{font-weight:600}
 .gx{width:24px;height:24px;display:grid;place-items:center;flex:none;color:var(--c1)}
 .tfc.x{gap:14px;padding:4px 8px 4px 10px;animation:tfx .25s cubic-bezier(.2,.8,.2,1)}
+.tfc.x.still{animation:none}
 .tfc.x button{display:grid;place-items:center;font-weight:600}
 @keyframes tfx{from{clip-path:inset(0 80% 0 0 round 12px)}to{clip-path:inset(0 0 0 0 round 12px)}}
 /* motion */
@@ -1161,7 +1162,7 @@ function drawOverlay(){
  if(offT.length)h+=offBox(offT,offYt,'up');
  if(offB.length)h+=offBox(offB,offYb,'down');
  h+='<button class="latest" data-o="latest" style="top:'+(bot-57)+'px">↺</button><div class="tvb" style="top:'+(bot-60)+'px">'+I.tv+'</div>';
- if(mode!=='idle'||S.kp){const L=46;h+=S.tfx?'<div class="tfc x" style="left:'+Math.min(L,DEV.w-16-262)+'px;top:'+(bot-59)+'px"><button data-a="tf">'+S.tf+'</button><button data-a="tool:type">'+I.candles+'</button><button data-a="tool:ind">'+I.ind+'</button><button data-a="tool:draw">'+I.draw+'</button><button data-a="tool:ai">'+I.ai+'</button><button data-a="tfx:0" style="color:var(--c2)">'+I.chevL14+'</button></div>':'<button class="tfc" data-a="tfx:1" style="left:'+L+'px;top:'+(bot-59)+'px">'+S.tf+'<span style="color:var(--c2);display:flex">'+I.chevR12+'</span></button>'}
+ if(mode!=='idle'||S.kp){const L=46;const tfxA=S._tfxA;S._tfxA=false;h+=S.tfx?'<div class="tfc x'+(tfxA?'':' still')+'" style="left:'+Math.min(L,DEV.w-16-262)+'px;top:'+(bot-59)+'px"><button data-a="tf">'+S.tf+'</button><button data-a="tool:type">'+I.candles+'</button><button data-a="tool:ind">'+I.ind+'</button><button data-a="tool:draw">'+I.draw+'</button><button data-a="tool:ai">'+I.ai+'</button><button data-a="tfx:0" style="color:var(--c2)">'+I.chevL14+'</button></div>':'<button class="tfc" data-a="tfx:1" style="left:'+L+'px;top:'+(bot-59)+'px">'+S.tf+'<span style="color:var(--c2);display:flex">'+I.chevR12+'</span></button>'}
  ov.innerHTML=h}
 
 
@@ -1489,7 +1490,7 @@ function live(){document.querySelectorAll('[data-live]').forEach(el=>{const k=el
 function tick(){const m=mk(S.sym);const k=m.c[m.c.length-1];if(!['closedTime','closedDate','suspended','break'].includes(S.status))k.c=rr(k.c+gauss()*X().p*0.000032);k.h=Math.max(k.h,k.c);k.l=Math.min(k.l,k.c);
  S.tick++;if(S.tick%24===0){m.c.push({o:k.c,c:k.c,h:k.c,l:k.c,t:k.t+TFS[S.tf]*60000});m.c.shift()}
  if(!['noConn','closedTime','closedDate','suspended','break'].includes(S.status))triggers();
- if(S.land)drawLand();else if(!S.frz&&!(S.pop&&S.pop.t==='menu'))drawChart();live()}
+ if(S.land)drawLand();else if(!S.frz)drawChart();live()}
 function triggers(){const b=bid(),a=ask();let ch=false;
  myPos().forEach(p=>{const px=p.side==='buy'?b:a;const hTP=p.tp!=null&&(p.side==='buy'?px>=p.tp:px<=p.tp),hSL=p.sl!=null&&(p.side==='buy'?px<=p.sl:px>=p.sl);
   if(hTP||hSL){const v=pl(p);realize(p);toast('Closed by '+(hTP?'Take Profit':'Stop Loss')+': '+S.sym+' '+sideName(p.side)+' '+fv(p.vol)+' · '+money(v));ch=true}});
@@ -1533,7 +1534,7 @@ function act(a){const parts=a.split(':');const k=parts[0],x=parts[1],y=parts[2];
  case 'acctlist':S.sheet='acctlist';break;
  case 'acctpick':{const i=+x;if(S.accts[i]===S.acct){closeLayer();return}closeLayer(()=>{switchAcct(i);toast('Switched to '+S.acct.type+' · MT5 · '+S.acct.id)});return}
  case 'gx':{const id=+y;if(S.pop){S.pop.ids=S.pop.ids.filter(i=>i!==id);if(!S.pop.ids.length)S.pop=null}if(x==='p')closePos(id,S.oneTap);else cancelOrd(id);return}
- case 'tfx':S.tfx=x==='1';break;
+ case 'tfx':S.tfx=x==='1';S._tfxA=(x==='1');break;
  case 'tool':toast({type:'Chart type',ind:'Indicators',draw:'Drawing tools',ai:'AI analysis'}[x]+' are outside this prototype');return;
  case 'plist':{const tab=S.mode==='edit'&&S.sel?S.sel.k:(myPos().length?'p':'o');if(S.mode==='edit'){S.tfx=false;animOut(()=>{exitPanel();S.sheet='plist';S.sd={tab};if(S.plErr)plLoad(true)});return}S.sheet='plist';S.sd={tab};S.pop=null;if(S.plErr)plLoad(true);break}
  case 'plretry':S.plErr=false;$('#c-pl').checked=false;plLoad(false);break;
