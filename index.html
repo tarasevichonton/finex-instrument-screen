@@ -729,7 +729,7 @@ html.test .intro-rst{display:block}
 .offs .ot{height:22px;border-radius:8px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--c3);display:flex;align-items:center}
 .offs .ot .ty{padding:0 6px 0 8px}
 .offs .ot .vl{padding:0 8px 0 0}
-.ochip{position:absolute;left:338px;width:55px;height:22px;border-radius:8px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--c3);color:var(--c1);font-size:12px;line-height:16px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:5}
+.ochip{position:absolute;left:calc(var(--W) - 55px);width:55px;height:22px;border-radius:8px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--c3);color:var(--c1);font-size:12px;line-height:16px;font-weight:600;display:flex;align-items:center;justify-content:center;z-index:5}
 .alab{position:absolute;left:calc(var(--W) - 108px);width:26px;height:26px;margin-top:-13px;display:grid;place-items:center;color:var(--attention)}
 .alab svg{display:block}
 .tg.al{left:auto;right:calc(var(--W) - 289px)}
@@ -748,6 +748,23 @@ html.test .intro-rst{display:block}
 </style>
 
 <style>.vpick .vtype-l{position:absolute;right:16px;top:16px;font-size:14px;line-height:20px;font-weight:600;color:var(--links)}</style>
+<style>
+.mmenu .mdis{opacity:.3;pointer-events:none}
+.gpop{width:292px;max-height:211px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;box-shadow:0 0 0 1px var(--c3),0 8px 24px var(--shadow)}
+.gpop::-webkit-scrollbar{display:none}
+.gro{height:37px;box-sizing:border-box;padding:0 8px 0 12px;gap:6px;font-size:12px;line-height:16px;font-weight:400;font-variant-numeric:tabular-nums}
+.gro:last-child{height:36px}
+.gro span{flex:none}.gro .sp{flex:1}
+.gro .gn.p{min-width:56px}.gro .gn.o{min-width:92px}
+.gro .v{font-weight:600}.gro .v.mut{font-weight:400}
+.gro .bg{margin-left:0}
+.gro .gx{width:22px;height:36px}
+/* touch marks on phones */
+.tapm{position:fixed;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;pointer-events:none;z-index:2147483647}
+.tapm:before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--accsec);opacity:.4;box-shadow:0 0 0 2px var(--on-sec);animation:tapin .12s ease-out}
+.tapm.off:before{opacity:0;transform:scale(1.5);transition:opacity .4s ease-out,transform .4s ease-out}
+@keyframes tapin{from{transform:scale(.5);opacity:0}}
+</style>
 <div class="stage">
   <div class="phone-wrap" id="pw"><div class="land" id="land"><canvas class="a" id="lcv" style="left:0;top:0"></canvas><div class="a lov" id="lov"></div><div class="a lleg legend" id="lleg" style="top:12px"></div><div class="a ltb" id="ltb"></div><div id="ltrade"></div><button class="a lexit" data-l="exit"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="#111928" stroke-width="1.7" stroke-linecap="round"/></svg></button><div class="a lisl"></div><div class="a lhome"></div><div class="a ltoast" id="ltoast"></div></div><div class="phone" id="phone">
 <div class="intro" id="intro"><svg width="205" height="48" viewBox="0 0 205 48" fill="none"><path d="M21.1 37.1L13.1 45.1L0 32V16L21.1 37.1Z" fill="#109F12"/><path d="M10.87 21.12L2.87 13.12L16 0H32L10.87 21.12Z" fill="#109F12"/><path d="M16 48H32L45.08 34.91L37.08 26.91L16 48Z" fill="#109F12"/><path d="M26.89 10.89L34.89 2.89L48 16V32L26.89 10.89Z" fill="#109F12"/><path d="M23.98 13.81L13.77 24.02L23.98 34.23L34.19 24.02L23.98 13.81Z" fill="#FBC02D"/><path d="M66 42V6H88.21V12.8H72.86V20.6H85.18V27.4H72.86V42H66Z" fill="#111928"/><path d="M93.27 42V6H100.13V42H93.27Z" fill="#111928"/><path d="M107.7 42V6H114.66L130.46 30V6H137.43V42H130.46L114.66 18V42H107.7Z" fill="#111928"/><path d="M144.47 42V6H168.19V12.35H151.33V20.05H165.16V26.4H151.33V35.65H168.19V42H144.47Z" fill="#111928"/><path d="M171.21 42L183.43 23.8L171.56 6H179.99L187.72 18L195.34 6H203.82L191.96 23.8L204.12 42H195.69L187.72 29.6L179.69 42H171.21Z" fill="#111928"/></svg><button class="intro-go" id="introGo">Start</button><div class="intro-ver" id="introVer"></div></div><div class="intro-rst" id="introRst"></div>
@@ -1070,7 +1087,8 @@ function drawChart(){
  g.fillStyle='#e3e7ed';g.fillRect(SX,top,1,axTop-top);
  const c=ctx();if(c){const e=y(c.entry);[['tp','0,175,59'],['sl','224,54,54']].forEach(([f,rgb])=>{const v=c.obj[f];if(v!=null){const kf=S.kp&&(S.kp.f==='tp'||S.kp.f==='sl')?S.kp.f:null;const yy=y(v);const y1=Math.max(top,Math.min(e,yy)),y2=Math.min(axTop,Math.max(e,yy));if(y2>y1){g.fillStyle='rgba('+rgb+','+(kf&&kf!==f?'.06':'.2')+')';g.fillRect(0,y1,W-57,y2-y1)}}})}
  const x0=W-78-(cs.length-1)*10;
- cs.forEach((k,i)=>{const x=x0+i*10;const up=k.c>=k.o;g.fillStyle=up?'#14b215':'#ea3939';g.fillRect(x+3,y(k.h),1,Math.max(1,y(k.l)-y(k.h)));const y1=y(Math.max(k.o,k.c)),y2=y(Math.min(k.o,k.c));g.fillRect(x,y1,7,Math.max(1,y2-y1))});
+ g.save();g.beginPath();g.rect(0,top,W,axTop-top);g.clip();
+ cs.forEach((k,i)=>{const x=x0+i*10;const up=k.c>=k.o;g.fillStyle=up?'#14b215':'#ea3939';g.fillRect(x+3,y(k.h),1,Math.max(1,y(k.l)-y(k.h)));const y1=y(Math.max(k.o,k.c)),y2=y(Math.min(k.o,k.c));g.fillRect(x,y1,7,Math.max(1,y2-y1))});g.restore();
  const tx=$('#taxis');tx.style.top=axTop+'px';let th='';
  [[0,20],[9,108],[17,190],[26,284]].forEach(([i,x],j)=>{const k=cs[Math.min(cs.length-1,i)];const d=new Date(k.t);const lab=j===2?d.getDate()+' '+d.toLocaleString('en',{month:'short'})+' '+String(d.getFullYear()).slice(2):String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');th+='<span class="'+(j===2?'d':'')+'" style="left:'+x+'px">'+lab+'</span>'});
  tx.innerHTML=th;
@@ -1381,18 +1399,18 @@ function renderLayer(){const P=myPos(),O=myOrd();let hu='';
    const hh=24+28+24+Math.ceil((lead+dim)/7)*38+53;
    h+='<div class="calpop" style="left:'+Math.round(Math.min(Math.max(16,r.left||16),DEV.w-316))+'px;top:'+Math.max(DEV.sb+8,r.top-8-hh)+'px"><div class="ch"><b>'+first.toLocaleString('en',{month:'long'})+' '+cy+'</b><span class="sp"></span><button data-a="calm:-1">‹</button><button data-a="calm:1">›</button></div><div class="cw">'+['S','M','T','W','T','F','S'].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="cg">'+cells+'</div><div class="ct"><span>Time</span><label class="tv">'+ex.t+'<input type="time" data-in="'+(S.mode==='new'?'expt':'eexpt')+'" value="'+ex.t+'"></label></div></div>'}
   if(p.t==='kunit'){const r=rel($('#kunit'));const us=kpUnits();const hh=us.length*40+12;h+='<div class="pop" style="left:16px;top:'+(r.top-8-hh)+'px;width:200px">'+us.map(u=>'<button class="o'+(S.kp.u===u?' on':'')+'" data-a="kunit:'+u+'"><span>'+UNITS[u]+'</span><span class="uv"></span>'+(S.kp.u===u?I.check:'<span style="width:16px"></span>')+'</button>').join('')+'</div>'}
-  if(p.t==='menu'){const tb=B(idleCompact()?720:711);const tg=(a,ic,t,on)=>'<button data-a="'+a+'">'+ic+'<span>'+t+'</span><span class="sp"></span><span class="tgl'+(on?' on':'')+'"></span></button>';h+='<div class="mmenu'+(p.shown?' still':'')+'" style="top:'+(tb-8-269)+'px"><button data-a="mm:type">'+I.mType+'<span>Chart type</span><span class="sp"></span><span class="mut">Candles</span></button>'+tg('mm:alerts',I.mAlert,'Alerts'+(myAlerts().length?' · '+myAlerts().length:''),S.showAlerts)+tg('mm:ot',I.mZap,'One-tap trading',S.oneTap)+tg('mm:entry',I.mEntry,'Entry points',S.showEntry)+tg('mm:lvls',I.mLvls,'SL &amp; TP levels',S.showLvls)+'<button data-a="mm:full">'+I.mLand+'<span>Landscape chart</span></button></div>';p.shown=true}
+  if(p.t==='menu'){const tb=B(idleCompact()?720:711);const tg=(a,ic,t,on)=>'<button data-a="'+a+'">'+ic+'<span>'+t+'</span><span class="sp"></span><span class="tgl'+(on?' on':'')+'"></span></button>';h+='<div class="mmenu'+(p.shown?' still':'')+'" style="top:'+(tb-8-269)+'px"><button data-a="mm:type">'+I.mType+'<span>Chart type</span><span class="sp"></span><span class="mut">Candles</span></button>'+tg('mm:alerts',I.mAlert,'Alerts'+(myAlerts().length?' · '+myAlerts().length:''),S.showAlerts)+tg('mm:ot',I.mZap,'One-tap trading',S.oneTap)+tg('mm:entry',I.mEntry,'Entry points',S.showEntry)+tg('mm:lvls',I.mLvls,'SL &amp; TP levels',S.showLvls)+'<button class="mdis" disabled>'+I.mLand+'<span>Landscape chart</span></button></div>';p.shown=true}
   if(p.t==='off'){const L=(S._offL&&S._offL[p.dir])||[];
    const rows=L.map(x=>{const it=offItem(x);if(!it)return null;
     const isP=x.k==='p';
     if(x.lv){const v=it[x.lv];return {t:x.lv.toUpperCase()+' · '+(isP?sideName(it.side):ordName(it))+' '+fv(it.vol),p:v,r:fp(v),cl:''}}
     const v=isP?it.open:it.price;
     return {t:(isP?sideName(it.side):ordName(it))+' '+fv(it.vol),p:v,r:isP?money(pl(it)):(it.exp?fmtDate(it.exp.d):'GTC'),cl:isP?cls(pl(it)):'mut'}}).filter(Boolean);
-   const gh=rows.length*47+8;const g0=geom();
+   const gh=Math.min(211,rows.length*37-1);const g0=geom();
    const gt=p.dir==='up'?g0.top+34:g0.bot-112-gh;
-   h+='<div class="gpop" style="left:8px;top:'+gt+'px">'+rows.map(r=>'<div class="gro" data-o="offgo:'+r.p+'"><span>'+r.t+' · '+fp(r.p)+'</span><span class="sp"></span><span class="v '+r.cl+'">'+r.r+'</span></div>').join('')+'</div>'}
-  if(p.t==='grp'){const its=p.ids.map(id=>S.pos.find(x=>x.id===id)||S.ord.find(x=>x.id===id)).filter(Boolean);if(its.length){const gi=its.map(i=>({k:i.open!=null?'p':'o',it:i}));const gg=grpInfo(gi),gids=its.map(i=>i.id).join(',');h+='<div class="tg ink" style="left:8px;top:'+(p.y-14)+'px"><span class="ty">'+gg.head+gg.tail+'</span>'+(gg.pl!=null?'<span class="vl '+cls(gg.pl)+'" data-live="grp:'+gids+'">'+money(gg.pl)+'</span>':'')+'<span class="dv"></span><span class="rm" data-a="gclose">'+I.x12+'</span></div>'}const gh=its.length*47;const gt=p.y+gh>B(700)?p.y-28-gh:p.y;h+='<div class="gpop" style="left:8px;top:'+gt+'px;transform-origin:'+(gt<p.y?'bottom':'top')+' left">'+its.map(it=>{const isP=it.open!=null;const bd=(it.tp!=null?'<span class="bg">TP</span>':'')+(it.sl!=null?'<span class="bg">SL</span>':'');
-   return '<div class="gro" data-a="selitem:'+(isP?'p':'o')+':'+it.id+'"><span>'+(isP?sideName(it.side):ordName(it))+' '+fv(it.vol)+' · '+fp(isP?it.open:it.price)+'</span>'+bd+'<span class="sp"></span>'+(isP?'<span class="v '+cls(pl(it))+'" data-live="pl:'+it.id+'">'+(S.busy==='close:'+it.id?'<span class="spin s"></span>':money(pl(it)))+'</span>':'<span class="v mut">'+(it.exp?fmtDate(it.exp.d):'GTC')+'</span>')+'<button class="gx" data-a="gx:'+(isP?'p':'o')+':'+it.id+'">'+I.x16+'</button></div>'}).join('')+'</div>'}
+   h+='<div class="gpop" style="left:8px;top:'+gt+'px">'+rows.map(r=>'<div class="gro" data-a="offgo:'+r.p+'"><span class="gn '+(/ (Limit|Stop) /.test(r.t)?'o':'p')+'">'+r.t+'</span><span>'+fp(r.p)+'</span><span class="sp"></span><span class="v '+r.cl+'">'+r.r+'</span></div>').join('')+'</div>'}
+  if(p.t==='grp'){const its=p.ids.map(id=>S.pos.find(x=>x.id===id)||S.ord.find(x=>x.id===id)).filter(Boolean);if(its.length){const gi=its.map(i=>({k:i.open!=null?'p':'o',it:i}));const gg=grpInfo(gi),gids=its.map(i=>i.id).join(',');h+='<div class="tg ink" style="left:8px;top:'+(p.y-14)+'px"><span class="ty">'+gg.head+gg.tail+'</span>'+(gg.pl!=null?'<span class="vl '+cls(gg.pl)+'" data-live="grp:'+gids+'">'+money(gg.pl)+'</span>':'')+'<span class="dv"></span><span class="rm" data-a="gclose">'+I.x12+'</span></div>'}const gh=Math.min(211,its.length*37-1);const gt=p.y+gh>B(700)?p.y-28-gh:p.y;h+='<div class="gpop" style="left:8px;top:'+gt+'px;transform-origin:'+(gt<p.y?'bottom':'top')+' left">'+its.map(it=>{const isP=it.open!=null;const bd=(it.tp!=null?'<span class="bg">TP</span>':'')+(it.sl!=null?'<span class="bg">SL</span>':'');
+   return '<div class="gro" data-a="selitem:'+(isP?'p':'o')+':'+it.id+'"><span class="gn '+(isP?'p':'o')+'">'+(isP?sideName(it.side):ordName(it))+' '+fv(it.vol)+'</span><span>'+fp(isP?it.open:it.price)+'</span><span class="sp"></span>'+bd+(isP?'<span class="v '+cls(pl(it))+'" data-live="pl:'+it.id+'">'+(S.busy==='close:'+it.id?'<span class="spin s"></span>':money(pl(it)))+'</span>':'')+'<button class="gx" data-a="gx:'+(isP?'p':'o')+':'+it.id+'">'+I.x12+'</button></div>'}).join('')+'</div>'}
   if(p.t==='vol'){const anc=S.mode==='new'?rel($('#volv')):{top:B(751),left:DEV.w/2};const top=anc.top-10-352;const vl=S.mode==='new'?16:DEV.w/2-130;const ptrX=S.mode==='new'?Math.min(220,Math.max(20,anc.left+24-vl)):120;
    h+='<div class="vpick" style="top:'+top+'px;left:'+vl+'px"><h4>Volume</h4><button class="vtype-l" data-a="volkp">Enter</button><div class="wheel"><div class="sc" id="drum"><div style="height:117px;scroll-snap-align:none;opacity:1"></div>'+Array.from({length:Math.round(VMAX*100)},(_,i)=>'<div data-i="'+i+'">'+((i+1)/100).toFixed(2)+'</div>').join('')+'<div style="height:117px;scroll-snap-align:none;opacity:1"></div></div></div>'+vqHTML(S.mode==='new'?S.d.vol:S.otVol)+'<span class="ptr" style="left:'+ptrX+'px">'+I.ptr+'</span></div>'}
  }
@@ -1537,7 +1555,8 @@ let swiped=false;
 function act(a){const parts=a.split(':');const k=parts[0],x=parts[1],y=parts[2];S.rmArm=null;if(S.mode==='new'&&!['cta','scrim','popx','vol','volkp','vq','dv'].includes(k)){S.err=null;S.flash=null}
  switch(k){
  case 'scrim':closeLayer();return;
- case 'popx':layer.classList.add('leaving');setTimeout(()=>{layer.classList.remove('leaving');S.pop=null;render()},150);return;
+ case 'offgo':{if(Date.now()-(S._acted||0)<400)return;const v=parseFloat(x);const span=G.hi-G.lo;S.view={lo:v-span/2,hi:v+span/2};S.pop=null;break}
+ case 'popx':if(Date.now()-(S._acted||0)<400)return;layer.classList.add('leaving');setTimeout(()=>{layer.classList.remove('leaving');S.pop=null;render()},150);return;
  case 'acct':S.sheet='acct';S.sd={};break;
  case 'acctlist':S.sheet='acctlist';break;
  case 'acctpick':{const i=+x;if(S.accts[i]===S.acct){closeLayer();return}closeLayer(()=>{switchAcct(i);toast('Switched to '+S.acct.type+' · MT5 · '+S.acct.id)});return}
@@ -1788,7 +1807,7 @@ function fitApp(){const vw=innerWidth,vh=innerHeight,L=S.land,ld=$('#land');
  let t;if(vw>vh){SC=Math.min(vw/852,vh/393);ld.style.left=Math.round((vw-852*SC)/2)+'px';ld.style.top=Math.round((vh-393*SC)/2)+'px';t='scale('+SC+')'}
  else{SC=Math.min(vh/852,vw/393);ld.style.left=Math.round((vw-393*SC)/2+393*SC)+'px';ld.style.top=Math.round((vh-852*SC)/2)+'px';t='rotate(90deg) scale('+SC+')'}
  ld.style.transform=t;ld.style.setProperty('--sc',t);drawLand()}
-function onResize(){if(!APP){fit();return}const l=innerWidth>innerHeight;if(VPL!==null&&l!==VPL){VPL=l;if(l&&!S.land){setLand(true);return}if(!l&&S.land){setLand(false);return}}VPL=l;fit()}
+function onResize(){if(!APP){fit();return}const l=innerWidth>innerHeight;if(VPL!==null&&l!==VPL){VPL=l;if(!l&&S.land){setLand(false);return}}VPL=l;fit()}
 function fit(){if(APP){fitApp();return}const narrow=innerWidth<=780;const L=S.land;const W=L?852:DEV.w,H=L?393:DEV.h;const sw=(innerWidth-32)/(W+20),sh=(innerHeight-48)/(H+20);SC=Math.max(0.4,Math.min(1,narrow||L?Math.min(sw,sh):sh));
  const pw=$('#pw');pw.style.width=W*SC+'px';pw.style.height=H*SC+'px';phone.style.transform='scale('+SC+')';const ld=$('#land');ld.style.transform='scale('+SC+')';ld.style.setProperty('--sc','scale('+SC+')');phone.style.setProperty('--sc','scale('+SC+')');if(L)drawLand();else drawChart()}
 addEventListener('resize',onResize);if(APP){document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})}
@@ -1912,6 +1931,23 @@ new MutationObserver(function(ms){
     if(m.type==='characterData'){walk(m.target)}
     else{for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j])}}}catch(e){}
   busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script>
+/* phones only: show where the finger is */
+(function(){
+if(!document.documentElement.classList.contains('app'))return;
+var M={};
+function mv(t){var m=M[t.identifier];if(m)m.style.transform='translate('+t.clientX+'px,'+t.clientY+'px)'}
+addEventListener('touchstart',function(e){
+  var el=e.target;
+  for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];var m=document.createElement('div');m.className='tapm';m._t=Date.now();document.body.appendChild(m);M[t.identifier]=m;mv(t)}
+  /* listen on the touched node itself: it still gets the events after a re-render removes it */
+  function move(ev){for(var i=0;i<ev.changedTouches.length;i++)mv(ev.changedTouches[i])}
+  function end(ev){for(var i=0;i<ev.changedTouches.length;i++){var id=ev.changedTouches[i].identifier,m=M[id];if(!m)continue;delete M[id];(function(m){setTimeout(function(){m.classList.add('off');setTimeout(function(){m.remove()},420)},Math.max(0,140-(Date.now()-m._t)))})(m)}
+    if(!ev.targetTouches.length){el.removeEventListener('touchmove',move);el.removeEventListener('touchend',end);el.removeEventListener('touchcancel',end)}}
+  el.addEventListener('touchmove',move,{passive:true});el.addEventListener('touchend',end,{passive:true});el.addEventListener('touchcancel',end,{passive:true});
+},{capture:true,passive:true});
 })();
 </script>
 </body></html>
